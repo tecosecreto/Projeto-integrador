@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SafeTech Office: aprenda segurança digital e desenvolva habilidades com Word, Excel e PowerPoint.">
+<title>SafeTech Office | Aprenda. Proteja-se. Compartilhe.</title>
+<style>
+:root{--navy:#10233f;--blue:#2563eb;--cyan:#38bdf8;--mint:#dff7f1;--ink:#18263b;--muted:#64748b;--bg:#f5f8fc;--white:#fff;--line:#e3eaf3;--shadow:0 14px 40px rgba(16,35,63,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;color:var(--navy);font-size:1.2rem;text-decoration:none}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#0ea5a4);display:grid;place-items:center;color:white;font-size:20px}
+nav{display:flex;gap:20px;align-items:center}nav a{font-size:.92rem;text-decoration:none;color:#40516a;font-weight:650}nav a:hover{color:var(--blue)}.menu{display:none;border:0;background:none;font-size:25px}
+.hero{background:radial-gradient(circle at 80% 20%,#2b6dd6 0,transparent 28%),linear-gradient(120deg,#10233f,#173d69);color:white;padding:78px 22px 84px}.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:45px}.eyebrow{color:#8de5db;text-transform:uppercase;letter-spacing:2px;font-size:.76rem;font-weight:800}.hero h1{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.06;margin:14px 0 18px;letter-spacing:-2px}.hero p{font-size:1.12rem;color:#d9e7f8;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:12px 19px;border-radius:10px;text-decoration:none;font-weight:750;border:0;cursor:pointer;font-size:.95rem}.primary{background:#63e0cb;color:#0d2a40}.secondary{border:1px solid #9db6d3;color:white}.hero-art{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:26px;box-shadow:0 20px 60px #08182d55}.shield{height:190px;display:grid;place-items:center;font-size:112px}.art-caption{display:flex;justify-content:space-between;gap:10px;color:#e4efff;font-size:.88rem}.art-caption strong{color:#8de5db}
+section{max-width:1120px;margin:auto;padding:70px 22px}.section-head{max-width:700px;margin-bottom:30px}.kicker{color:var(--blue);font-size:.76rem;font-weight:850;text-transform:uppercase;letter-spacing:1.5px}.section-head h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15;color:var(--navy);margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:var(--shadow)}.card-icon{width:48px;height:48px;border-radius:14px;background:#eaf2ff;display:grid;place-items:center;font-size:24px;margin-bottom:15px}.card h3{color:var(--navy);margin:0 0 8px;font-size:1.13rem}.card p{color:var(--muted);font-size:.94rem;margin:0 0 12px}.card ul{padding-left:19px;margin:8px 0 0;color:#526176;font-size:.9rem}.card li{margin:5px 0}
+.soft{background:#edf4fb}.soft section{padding-top:65px;padding-bottom:65px}.office-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.office{background:white;border-radius:18px;padding:24px;border:1px solid var(--line)}.office .tag{font-size:.75rem;font-weight:800;color:var(--blue);background:#edf4ff;padding:5px 9px;border-radius:20px}.office h3{font-size:1.3rem;color:var(--navy);margin:14px 0 7px}.office p{color:var(--muted);font-size:.94rem}.office ul{padding-left:19px;color:#526176;font-size:.9rem}.resource{display:inline-block;margin-top:8px;color:var(--blue);font-weight:750;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{padding:18px;background:white;border:1px solid var(--line);border-radius:14px}.step b{display:block;color:var(--blue);font-size:1.5rem}.step span{font-weight:750;color:var(--navy)}
+.quiz-wrap{background:linear-gradient(135deg,#10233f,#1c4c7b);color:white;border-radius:22px;padding:30px;box-shadow:var(--shadow)}.quiz-wrap h2{font-size:2rem;margin:0 0 8px}.quiz-wrap>p{color:#d6e4f5}.question{padding:20px 0;border-top:1px solid #ffffff30}.question h3{font-size:1.04rem;margin:0 0 12px}.option{display:block;margin:8px 0;padding:10px 13px;border:1px solid #ffffff45;border-radius:10px;cursor:pointer;color:#eaf3ff}.option:hover{background:#ffffff12}.option input{margin-right:9px;accent-color:#63e0cb}.quiz-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:15px}.quiz-actions .btn{background:#63e0cb;color:#10233f}.result{font-weight:750;color:#8de5db}.note{font-size:.85rem;color:var(--muted);margin-top:15px}
+.cta{background:var(--mint);border:1px solid #c7eee4;border-radius:20px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h2{color:var(--navy);margin:0 0 5px}.cta p{margin:0;color:#4e6870}
+footer{background:#0c1b30;color:#c6d4e7;padding:30px 22px;text-align:center;font-size:.88rem}footer strong{color:white}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:440px}.grid,.office-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}nav{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:18px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}}
+@media(max-width:560px){.grid,.office-grid,.steps{grid-template-columns:1fr}.hero{padding-top:55px}.hero h1{letter-spacing:-1px}.cta{align-items:flex-start;flex-direction:column}.nav{padding:12px 18px}section{padding:54px 18px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="#inicio"><span class="logo">🛡</span>SafeTech Office</a>
+<button class="menu" aria-label="Abrir menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<nav><a href="#seguranca">Segurança digital</a><a href="#office">Word, Excel e PowerPoint</a><a href="#aprendizagem">Aprendizagem</a><a href="#quiz">Quiz</a></nav>
+</div></header>
+<main>
+<div class="hero" id="inicio"><div class="hero-inner">
+<div><div class="eyebrow">Educação digital para todos</div><h1>Aprenda.<br>Proteja-se.<br>Compartilhe.</h1><p>Sua central de segurança digital e produtividade. Aprenda a proteger suas informações e desenvolva habilidades com Word, Excel e PowerPoint.</p><div class="actions"><a class="btn primary" href="#seguranca">Começar a aprender →</a><a class="btn secondary" href="#quiz">Fazer o quiz</a></div></div>
+<div class="hero-art"><div class="shield">🛡️</div><div class="art-caption"><span><strong>Mais conhecimento.</strong><br>Mais segurança no dia a dia.</span><span>🔒 2FA<br>🧠 Aprenda</span></div></div>
+</div></div>
+
+<section id="seguranca"><div class="section-head"><div class="kicker">Módulo 01</div><h2>Segurança digital</h2><p>Conheça atitudes simples que ajudam a proteger suas contas, seus dispositivos e seus dados pessoais.</p></div>
+<div class="grid">
+<article class="card"><div class="card-icon">🔑</div><h3>Senhas fortes</h3><p>Uma senha segura dificulta o acesso de pessoas não autorizadas às suas contas.</p><ul><li>Use senhas longas e difíceis de adivinhar.</li><li>Combine letras, números e símbolos.</li><li>Não repita a mesma senha em vários serviços.</li><li>Evite nomes, datas de nascimento e sequências óbvias.</li></ul></article>
+<article class="card"><div class="card-icon">🎣</div><h3>Golpes e links falsos</h3><p>Phishing é uma tentativa de enganar você para conseguir dados ou dinheiro.</p><ul><li>Desconfie de mensagens urgentes ou com prêmios.</li><li>Confira o endereço do site antes de entrar.</li><li>Não abra anexos inesperados.</li><li>Procure o canal oficial da empresa para confirmar.</li></ul></article>
+<article class="card"><div class="card-icon">🪪</div><h3>Proteção de dados pessoais</h3><p>Informações pessoais podem ser usadas em fraudes quando ficam expostas.</p><ul><li>Compartilhe CPF, telefone e endereço somente quando necessário.</li><li>Revise a privacidade das redes sociais.</li><li>Evite publicar documentos e localização em tempo real.</li><li>Peça ajuda antes de fornecer dados em sites desconhecidos.</li></ul></article>
+<article class="card"><div class="card-icon">📲</div><h3>Autenticação em duas etapas</h3><p>A autenticação de dois fatores (2FA) adiciona uma camada de proteção à conta.</p><ul><li>Ative a opção nas configurações de segurança.</li><li>Use aplicativo autenticador ou outro método confiável.</li><li>Nunca compartilhe códigos de verificação.</li><li>Guarde os códigos de recuperação em local seguro.</li></ul></article>
+<article class="card"><div class="card-icon">🦠</div><h3>Vírus e malwares</h3><p>Malware é um programa criado para causar danos ou acessar informações sem autorização.</p><ul><li>Baixe programas de fontes confiáveis.</li><li>Mantenha sistema e aplicativos atualizados.</li><li>Use ferramentas de proteção confiáveis.</li><li>Evite arquivos e links suspeitos.</li></ul></article>
+<article class="card"><div class="card-icon">🧭</div><h3>Hábitos para navegar com segurança</h3><p>Pequenos cuidados diários fazem diferença na sua segurança.</p><ul><li>Bloqueie a tela quando se afastar do dispositivo.</li><li>Prefira redes Wi-Fi conhecidas e protegidas.</li><li>Confira permissões de aplicativos.</li><li>Tenha cópias de segurança dos arquivos importantes.</li></ul></article>
+</div></section>
+
+<div class="soft" id="office"><section><div class="section-head"><div class="kicker">Módulo 02</div><h2>Aprenda usando o Office</h2><p>Além de aprender conceitos, pratique com atividades e modelos que ajudam a desenvolver habilidades digitais.</p></div>
+<div class="office-grid">
+<article class="office"><span class="tag">DOCUMENTAÇÃO</span><h3>🔵 Microsoft Word</h3><p>Crie materiais claros e organizados para compartilhar informações importantes.</p><ul><li>Cartilhas de segurança digital.</li><li>Manuais de proteção de dados.</li><li>Documentos com dicas e orientações.</li><li>Modelos para editar e imprimir.</li></ul><a class="resource" href="https://www.microsoft.com/microsoft-365/word" target="_blank" rel="noopener">Conhecer o Word ↗</a></article>
+<article class="office"><span class="tag">ORGANIZAÇÃO E DADOS</span><h3>🟢 Microsoft Excel</h3><p>Organize informações, identifique riscos e transforme dados em gráficos.</p><ul><li>Planilhas de avaliação de riscos digitais.</li><li>Tabelas de hábitos de segurança.</li><li>Gráficos sobre golpes na internet.</li><li>Checklists de proteção.</li></ul><a class="resource" href="https://www.microsoft.com/microsoft-365/excel" target="_blank" rel="noopener">Conhecer o Excel ↗</a></article>
+<article class="office"><span class="tag">CONSCIENTIZAÇÃO</span><h3>🟠 Microsoft PowerPoint</h3><p>Transforme o que aprendeu em apresentações educativas e fáceis de entender.</p><ul><li>Apresentações sobre golpes digitais.</li><li>Exemplos de ameaças e prevenção.</li><li>Campanhas de conscientização.</li><li>Slides prontos para personalizar.</li></ul><a class="resource" href="https://www.microsoft.com/microsoft-365/powerpoint" target="_blank" rel="noopener">Conhecer o PowerPoint ↗</a></article>
+</div><p class="note">Dica: nunca use uma planilha comum para guardar senhas reais. Para isso, prefira um gerenciador de senhas confiável.</p>
+</section></div>
+
+<section id="aprendizagem"><div class="section-head"><div class="kicker">Módulo 03</div><h2>Área de aprendizagem</h2><p>Aprenda no seu ritmo, pratique e compartilhe o conhecimento com outras pessoas.</p></div>
+<div class="steps">
+<div class="step"><b>01</b><span>Leia e explore</span><p class="note">Acesse os conteúdos de segurança digital e produtividade.</p></div>
+<div class="step"><b>02</b><span>Pratique</span><p class="note">Crie documentos, planilhas e apresentações com os exemplos.</p></div>
+<div class="step"><b>03</b><span>Teste o que aprendeu</span><p class="note">Responda ao quiz e confira as explicações.</p></div>
+<div class="step"><b>04</b><span>Compartilhe</span><p class="note">Divulgue boas práticas para ajudar outras pessoas.</p></div>
+</div></section>
+
+<section id="quiz"><div class="quiz-wrap"><div class="eyebrow">Atividade interativa</div><h2>Quiz de segurança digital</h2><p>Responda às perguntas e veja sua pontuação. Escolha uma alternativa em cada questão.</p>
+<div id="quizForm">
+<div class="question"><h3>1. Qual opção representa uma senha mais segura?</h3>
+<label class="option"><input type="radio" name="q1" value="a"> 12345678</label><label class="option"><input type="radio" name="q1" value="b"> MeuNome123</label><label class="option"><input type="radio" name="q1" value="c"> Uma frase longa, única e difícil de adivinhar</label></div>
+<div class="question"><h3>2. Você recebeu um link inesperado pedindo seus dados. O que fazer?</h3>
+<label class="option"><input type="radio" name="q2" value="a"> Clicar rapidamente para não perder o prazo</label><label class="option"><input type="radio" name="q2" value="b"> Não clicar e confirmar a mensagem por um canal oficial</label><label class="option"><input type="radio" name="q2" value="c"> Encaminhar para todos os contatos</label></div>
+<div class="question"><h3>3. Para que serve a autenticação em duas etapas?</h3>
+<label class="option"><input type="radio" name="q3" value="a"> Adicionar uma segunda verificação no acesso à conta</label><label class="option"><input type="radio" name="q3" value="b"> Deixar a internet mais rápida</label><label class="option"><input type="radio" name="q3" value="c"> Compartilhar a senha com outra pessoa</label></div>
+<div class="question"><h3>4. Qual atitude ajuda a evitar malwares?</h3>
+<label class="option"><input type="radio" name="q4" value="a"> Instalar qualquer arquivo recebido</label><label class="option"><input type="radio" name="q4" value="b"> Desativar todas as atualizações</label><label class="option"><input type="radio" name="q4" value="c"> Baixar programas de fontes confiáveis e manter tudo atualizado</label></div>
+<div class="question"><h3>5. O que fazer ao receber um e-mail suspeito?</h3>
+<label class="option"><input type="radio" name="q5" value="a"> Responder com seus dados para confirmar</label><label class="option"><input type="radio" name="q5" value="b"> Evitar links e anexos, verificar o remetente e denunciar se necessário</label><label class="option"><input type="radio" name="q5" value="c"> Baixar o anexo para descobrir o que é</label></div>
+<div class="quiz-actions"><button class="btn" type="button" id="scoreButton">Ver minha pontuação</button><button class="btn secondary" type="button" id="resetButton" style="background:transparent">Refazer quiz</button><span class="result" id="result" aria-live="polite"></span></div>
+<div id="explanations" class="note" style="color:#e0ecfb"></div>
+</div></div></section>
+
+<section><div class="cta"><div><h2>Conhecimento também é proteção.</h2><p>Use a tecnologia com responsabilidade e ajude a construir uma internet mais segura.</p></div><a class="btn primary" href="#inicio">Voltar ao início ↑</a></div></section>
+</main>
+<footer><strong>SafeTech Office</strong> · Plataforma educativa de segurança da informação e produtividade.<br>Projeto demonstrativo para fins educacionais.</footer>
+<script>
+(function () {
+  const answers = { q1: "c", q2: "b", q3: "a", q4: "c", q5: "b" };
+  const explanations = [
+    "1. Uma senha longa, única e difícil de adivinhar é mais resistente a tentativas de acesso.",
+    "2. O mais seguro é não clicar e confirmar a mensagem usando o aplicativo ou site oficial.",
+    "3. A autenticação em duas etapas adiciona uma segunda verificação além da senha.",
+    "4. Baixar programas de fontes confiáveis e manter o sistema atualizado ajuda a evitar malwares.",
+    "5. Em e-mails suspeitos, evite links e anexos, confira o remetente e denuncie quando necessário."
+  ];
+
+  function showScore() {
+    let score = 0;
+    const missing = [];
+    for (let i = 1; i <= 5; i++) {
+      const selected = document.querySelector('input[name="q' + i + '"]:checked');
+      if (!selected) missing.push(i);
+      else if (selected.value === answers["q" + i]) score++;
+    }
+
+    const result = document.getElementById("result");
+    const details = document.getElementById("explanations");
+    if (missing.length) {
+      result.textContent = "Você ainda não respondeu todas as perguntas.";
+      details.textContent = "Falta responder à(s) questão(ões): " + missing.join(", ") + ".";
+      return;
+    }
+
+    result.textContent = "Sua pontuação: " + score + " de 5 acertos! " +
+      (score === 5 ? "Excelente trabalho!" : score >= 3 ? "Muito bem! Continue aprendendo." : "Continue estudando. Você consegue!");
+    details.innerHTML = "<br><strong>Gabarito comentado:</strong><br>" + explanations.join("<br>");
+    result.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function resetQuiz() {
+    document.querySelectorAll('#quizForm input[type="radio"]').forEach(input => input.checked = false);
+    document.getElementById("result").textContent = "";
+    document.getElementById("explanations").textContent = "";
+  }
+
+  document.getElementById("scoreButton").addEventListener("click", showScore);
+  document.getElementById("resetButton").addEventListener("click", resetQuiz);
+  document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => document.querySelector("nav").classList.remove("open"));
+  });
+})();
+</script>
+</body></html>
