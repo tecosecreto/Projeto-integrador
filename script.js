@@ -13,6 +13,7 @@ const categories={
       home.hidden=key!=="inicio";category.hidden=!categories[key];about.hidden=key!=="sobre";
       document.getElementById("game-embed").hidden=key!=="jogos";
       document.getElementById("maintenance-game-embed").hidden=key!=="manutencao";
+      document.getElementById("safetech-embed").hidden=key!=="aplicativos";
       if(categories[key]){
         const item=categories[key];
         document.getElementById("category-eyebrow").textContent="CYBER NEWS / EDITORIA "+item.number;
