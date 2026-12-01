@@ -1,0 +1,44 @@
+const categories={
+      manutencao:{title:"Manutenção",number:"01",description:"Cuidados com equipamentos, diagnóstico de problemas e o funcionamento das peças que compõem um computador.",image:"https://images.pexels.com/photos/9242904/pexels-photo-9242904.jpeg",alt:"Hands repairing a motherboard on a metallic surface with yellow earmuffs beside it.",topics:[["Componentes","Conheça as peças e suas funções dentro do equipamento."],["Diagnóstico","Entenda como observar sinais de falhas e desgaste."],["Conservação","Explore cuidados básicos para preservar o hardware."]]},
+      aplicativos:{title:"Aplicativos",number:"02",description:"Uma visão sobre programas, ferramentas digitais e as diferentes tarefas que o software ajuda a realizar.",image:"https://images.pexels.com/photos/5348998/pexels-photo-5348998.jpeg",alt:"Collection of vintage floppy disks stored in a desk organizer, ideal for nostalgia-themed projects.",topics:[["Ferramentas","Programas para produtividade, criação e comunicação."],["Usabilidade","Como as interfaces aproximam pessoas e computadores."],["Evolução","Dos programas em disquete aos aplicativos atuais."]]},
+      redes:{title:"Redes",number:"03",description:"A infraestrutura física e lógica que permite que dispositivos troquem informações.",image:"https://images.pexels.com/photos/2881224/pexels-photo-2881224.jpeg",alt:"Close-up image of ethernet cables plugged into a network switch, showcasing IT infrastructure.",topics:[["Conexões","Cabos, conectores e equipamentos de comunicação."],["Protocolos","Regras que organizam a troca de dados."],["Infraestrutura","A estrutura que sustenta redes locais e a internet."]]},
+      jogos:{title:"Jogos",number:"04",description:"O encontro entre tecnologia, linguagem visual e interação no entretenimento digital.",image:"https://images.pexels.com/photos/4511372/pexels-photo-4511372.jpeg",alt:"Vintage gaming console and controller on wooden desk, capturing nostalgic essence.",topics:[["Plataformas","A evolução dos equipamentos usados para jogar."],["Interação","Controles, interfaces e experiências de jogo."],["Criação","As disciplinas que dão forma a um jogo digital."]]},
+      "sistemas-operacionais":{title:"Sistemas Operacionais",number:"05",description:"As estruturas de software que coordenam o hardware e oferecem uma interface para usar o computador.",image:"https://images.pexels.com/photos/9140593/pexels-photo-9140593.jpeg",alt:"Close-up of a vintage Commodore computer with a CRT monitor and keyboard, showing retro technology.",topics:[["Fundamentos","Como o sistema organiza recursos do computador."],["Interfaces","Diferentes formas de interagir com a máquina."],["Configuração","Preferências e recursos que moldam o uso diário."]]}
+    };
+    const home=document.getElementById("home-view"),category=document.getElementById("category-view"),about=document.getElementById("about-view");
+    const nav=document.getElementById("primary-nav"),toggle=document.getElementById("menu-toggle");
+    function render(){
+      const route=decodeURIComponent(location.hash.slice(1))||"inicio";
+      const key=categories[route]?route:route==="sobre"?"sobre":"inicio";
+      home.hidden=key!=="inicio";category.hidden=!categories[key];about.hidden=key!=="sobre";
+      if(categories[key]){
+        const item=categories[key];
+        document.getElementById("category-eyebrow").textContent="CYBER NEWS / EDITORIA "+item.number;
+        document.getElementById("category-title").textContent=item.title;
+        document.getElementById("category-description").textContent=item.description;
+        const image=document.getElementById("category-image");image.src=item.image;image.alt=item.alt;
+        const topics=document.getElementById("category-topics");topics.replaceChildren();
+        item.topics.forEach(([title,text])=>{
+          const article=document.createElement("article");article.className="content-slot canva-card";
+          const heading=document.createElement("h3");heading.textContent=title;
+          const paragraph=document.createElement("p");paragraph.textContent=text;
+          article.append(heading,paragraph);topics.append(article);
+        });
+      }
+      document.querySelectorAll(".nav a").forEach(a=>{
+        const active=a.getAttribute("href")==="#"+key;
+        a.classList.toggle("active",active);
+        if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+      });
+      document.title=(key==="inicio"?"CYBER NEWS":key==="sobre"?"Sobre | CYBER NEWS":categories[key].title+" | CYBER NEWS");
+      nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Abrir menu");
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+    toggle.addEventListener("click",()=>{
+      const open=nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded",String(open));
+      toggle.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
+    });
+    window.addEventListener("hashchange",render);
+    render();
+    lucide.createIcons();
