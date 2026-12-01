@@ -15,6 +15,7 @@ const categories={
       document.getElementById("maintenance-game-embed").hidden=key!=="manutencao";
       document.getElementById("safetech-embed").hidden=key!=="aplicativos";
       document.getElementById("techworld-embed").hidden=key!=="redes";
+      document.getElementById("os-canva-embed").hidden=key!=="sistemas-operacionais";
       if(categories[key]){
         const item=categories[key];
         document.getElementById("category-eyebrow").textContent="CYBER NEWS / EDITORIA "+item.number;
