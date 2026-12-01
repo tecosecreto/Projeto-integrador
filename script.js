@@ -11,7 +11,6 @@ const categories={
       const route=decodeURIComponent(location.hash.slice(1))||"inicio";
       const key=categories[route]?route:route==="sobre"?"sobre":"inicio";
       home.hidden=key!=="inicio";category.hidden=!categories[key];about.hidden=key!=="sobre";
-      document.getElementById("game-area").hidden=key!=="jogos";
       if(categories[key]){
         const item=categories[key];
         document.getElementById("category-eyebrow").textContent="CYBER NEWS / EDITORIA "+item.number;
