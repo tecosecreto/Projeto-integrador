@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte o PC</title>
+<style>
+:root{--mat:#dde4e7;--ink:#1c2b30;--cu:#d29a52;--ok:#2e8b57;--bad:#c0392b;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mat);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;color-scheme:light}
+#jogo{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{margin:0 0 12px;max-width:62ch;line-height:1.45}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+button{font:inherit;cursor:pointer;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px}
+button:focus-visible,.peca:focus-visible,.slot:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.nivel[aria-pressed=true]{background:var(--ink);color:#fff}
+#pulseira.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.placar{margin-left:auto;font-weight:bold}
+.area{display:grid;gap:14px}
+@media(min-width:800px){.area{grid-template-columns:minmax(320px,480px) 1fr;align-items:start}}
+#caso{width:100%;display:block;touch-action:manipulation;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.forma{fill:rgba(255,255,255,.06);stroke:#f0c27a;stroke-width:1.6;stroke-dasharray:5 3;pointer-events:all}
+.slot{cursor:pointer}
+.slot:hover .forma,.slot.alvo .forma{fill:rgba(255,255,255,.25)}
+.slot.cheio .forma{stroke:none;fill:none}
+.slot.erro .forma{stroke:var(--bad);stroke-width:3;stroke-dasharray:none;fill:rgba(192,57,43,.25)}
+.slot.off,.slot.off .forma{pointer-events:none}
+.slot.cheio,.slot.cheio *{pointer-events:none}
+.info b{font-size:1.05rem}
+.lbl{display:none;font-size:9px;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:2.5px;text-anchor:middle;pointer-events:none}
+.rot .slot:not(.cheio) .lbl{display:block}
+#msg{min-height:3.4em;margin:0 0 12px;padding:10px 12px;background:var(--card);border-left:6px solid var(--ink);border-radius:6px;line-height:1.4}
+#msg.ok{border-color:var(--ok)}#msg.bad{border-color:var(--bad)}
+#bandeja{max-height:600px;overflow:auto;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;padding:10px;background:rgba(255,255,255,.55);border-radius:10px;min-height:80px}
+#bandeja.travada{opacity:.45}
+.peca{touch-action:none;user-select:none;cursor:grab;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;font-weight:bold}
+.peca.sel{background:#fff3d9;border-color:var(--cu)}
+.peca.usada{display:none}
+.fantasma{position:fixed;z-index:9;pointer-events:none;opacity:.9;transform:translate(-50%,-50%);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+#fim{position:fixed;inset:0;background:rgba(20,30,34,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#fim.on{display:flex}
+#fim div{background:var(--card);border-radius:12px;padding:24px;max-width:380px;text-align:center}
+#fim .est{font-size:2rem;color:var(--cu);letter-spacing:4px;margin:6px 0}
+</style>
+</head>
+<body>
+<main id="jogo">
+  <h1>Monte o PC</h1>
+  <p class="sub">Arraste cada peça para o lugar certo dentro do gabinete (ou toque na peça e depois no lugar). Cuidado: na bandeja tem peças que não fazem parte da montagem. A cada nível vencido a dificuldade dobra!</p>
+  <div class="barra info">
+    <span>Nível <b id="nv">1</b> · Dificuldade <b id="dif">x1</b></span>
+    <span class="placar">Erros: <span id="err">0</span>/<span id="maxe">6</span> · Tempo: <span id="tempo">0</span>s · Pontos: <span id="pts">0</span></span>
+  </div>
+  <div class="barra">
+    <button id="pulseira">Colocar pulseira antiestática</button>
+    <button id="ajuda" aria-pressed="false">Mostrar nomes dos encaixes</button>
+    <button id="reiniciar">Reiniciar nível</button>
+  </div>
+  <div class="area">
+    <svg id="caso" viewBox="0 0 440 560" aria-label="Gabinete aberto com a placa-mãe">
+      <defs id="defs"></defs>
+      <!-- gabinete -->
+      <rect x="8" y="8" width="424" height="544" rx="16" fill="url(#gCase)" stroke="#0b1114" stroke-width="3"/>
+      <rect x="20" y="20" width="400" height="520" rx="8" fill="#13181c"/>
+      <!-- traseira: painel de conectores -->
+      <rect x="22" y="52" width="30" height="112" rx="3" fill="#46535a" stroke="#0b1114"/>
+      <g><rect x="26" y="58" width="14" height="8" fill="#2b6fb5"/><rect x="26" y="70" width="14" height="8" fill="#2b6fb5"/><rect x="26" y="82" width="14" height="8" fill="#c0392b"/><rect x="26" y="94" width="14" height="8" fill="#2b6fb5"/><rect x="26" y="106" width="14" height="10" fill="#111"/><circle cx="33" cy="128" r="4" fill="#2e8b57"/><circle cx="33" cy="140" r="4" fill="#d96aa7"/><circle cx="33" cy="152" r="4" fill="#5aa9e6"/></g>
+      <!-- baias de armazenamento e ventoinhas frontais -->
+      <rect x="332" y="44" width="92" height="186" rx="6" fill="#1d252a" stroke="#0b1114" stroke-width="2"/>
+      <path d="M336 60h84M336 122h84M336 186h84" stroke="#34424a" stroke-width="3"/>
+      <rect x="330" y="238" width="90" height="10" rx="5" fill="#0b0f12" stroke="#2b353b"/>
+      <g id="fans"></g>
+      <!-- placa-mãe -->
+      <rect x="50" y="40" width="270" height="340" rx="4" fill="url(#gPcb)" stroke="#0f2e27" stroke-width="2.5"/>
+      <g stroke="#2f7a6a" stroke-width="1.6" fill="none" opacity=".8"><path d="M70 200h40v40h60M90 300h50v-30M200 190h60M60 260v70h40M290 60v110M110 360h120"/><path d="M230 250v30M150 210v50h30" /></g>
+      <rect x="90" y="48" width="124" height="30" rx="3" fill="url(#gDark)" stroke="#5b6b73" stroke-width=".8"/>
+      <path d="M96 52v22M104 52v22M112 52v22M120 52v22M128 52v22M136 52v22M144 52v22M152 52v22M160 52v22M168 52v22M176 52v22M184 52v22M192 52v22M200 52v22" stroke="#55656d" stroke-width="1.5"/>
+      <rect x="58" y="88" width="26" height="100" rx="3" fill="url(#gDark)" stroke="#5b6b73" stroke-width=".8"/>
+      <path d="M62 94h18M62 102h18M62 110h18M62 118h18M62 126h18M62 134h18M62 142h18M62 150h18M62 158h18M62 166h18M62 174h18" stroke="#55656d" stroke-width="1.5"/>
+      <rect x="60" y="46" width="26" height="12" rx="2" fill="#e9edef" stroke="#9aa5ab"/>
+      <rect x="115" y="90" width="84" height="84" rx="4" fill="#2a343a" stroke="#0b1114"/>
+      <rect x="121" y="96" width="72" height="72" fill="url(#pPins)"/>
+      <path d="M115 176h-10v-72" stroke="#aab4ba" stroke-width="3" fill="none"/>
+      <g fill="#0f1418" stroke="#2f3b42"><rect x="233" y="50" width="19" height="132" rx="2"/><rect x="254" y="50" width="19" height="132" rx="2"/><rect x="275" y="50" width="19" height="132" rx="2"/><rect x="296" y="50" width="19" height="132" rx="2"/></g>
+      <g fill="#d9dde0"><rect x="235" y="44" width="15" height="8"/><rect x="256" y="44" width="15" height="8"/><rect x="277" y="44" width="15" height="8"/><rect x="298" y="44" width="15" height="8"/><rect x="235" y="180" width="15" height="8"/><rect x="256" y="180" width="15" height="8"/><rect x="277" y="180" width="15" height="8"/><rect x="298" y="180" width="15" height="8"/></g>
+      <rect x="80" y="204" width="100" height="14" rx="2" fill="#0b0f12" stroke="#c9a14d"/><circle cx="72" cy="211" r="4" fill="#c9ced1"/>
+      <rect x="215" y="205" width="60" height="42" rx="3" fill="url(#gDark)" stroke="#5b6b73" stroke-width=".8"/>
+      <path d="M221 211v30M229 211v30M237 211v30M245 211v30M253 211v30M261 211v30" stroke="#55656d" stroke-width="1.5"/>
+      <rect x="62" y="282" width="215" height="10" rx="2" fill="#0b0f12" stroke="#2f3b42"/>
+      <rect x="62" y="330" width="100" height="8" rx="2" fill="#0b0f12" stroke="#2f3b42"/>
+      <rect x="62" y="350" width="100" height="8" rx="2" fill="#0b0f12" stroke="#2f3b42"/>
+      <rect x="304" y="190" width="14" height="80" rx="2" fill="#e9edef" stroke="#9aa5ab"/>
+      <path d="M304 210h14M304 230h14M304 250h14" stroke="#9aa5ab"/>
+      <rect x="262" y="350" width="50" height="14" rx="2" fill="#0b0f12" stroke="#2f3b42"/>
+      <circle cx="205" cy="344" r="10" fill="url(#gMetal)" stroke="#7d8a90"/>
+      <g fill="#c9ced1" stroke="#7d8a90" stroke-width=".6"><circle cx="58" cy="48" r="3"/><circle cx="312" cy="48" r="3"/><circle cx="58" cy="372" r="3"/><circle cx="312" cy="372" r="3"/><circle cx="58" cy="200" r="3"/><circle cx="312" cy="300" r="3"/></g>
+      <g id="cabos"></g>
+      <g id="deco"></g>
+      <!-- cobertura da fonte -->
+      <rect x="26" y="392" width="300" height="146" rx="8" fill="#1b2328" stroke="#0b1114" stroke-width="2"/>
+      <path d="M244 408v112M254 408v112M264 408v112M274 408v112M284 408v112M294 408v112M304 408v112" stroke="#0b1114" stroke-width="4"/>
+      <g id="slots"></g>
+      <!-- reflexo do vidro -->
+      <g pointer-events="none"><polygon points="20,20 190,20 20,300" fill="#fff" opacity=".05"/><polygon points="230,20 280,20 20,430 20,380" fill="#fff" opacity=".035"/></g>
+    </svg>
+    <div>
+      <div id="msg" role="status" aria-live="polite"></div>
+      <div id="bandeja" class="travada" aria-label="Peças disponíveis"></div>
+    </div>
+  </div>
+</main>
+<div id="fim"><div>
+  <h2 id="fimT"></h2><p class="est" id="fimE"></p><p id="fimP"></p>
+  <button id="again">Jogar de novo</button> <button id="next">Próximo nível</button>
+</div></div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const T={cpu:'Processador',pasta:'Pasta térmica',cooler:'Cooler',ram:'Memória RAM',ssd:'SSD 2,5"',nvme:'SSD NVMe M.2',hd:'HD 3,5"',gpu:'Placa de vídeo',wifi:'Placa Wi-Fi',fan:'Ventoinha',psu:'Fonte',c24:'Cabo 24 pinos',c8:'Cabo CPU 8 pinos',cpcie:'Cabo PCIe (GPU)',csata:'Cabo SATA',
+ ddr3:'Memória DDR3',teclado:'Teclado',mouse:'Mouse',pendrive:'Pendrive',hdmi:'Cabo HDMI',roteador:'Roteador',bateria:'Bateria de notebook',ide:'HD IDE antigo',disquete:'Disquete'};
+const DICA={
+ cpu:'O processador encaixa no soquete quadrado, no centro da placa-mãe.',
+ pasta:'A pasta térmica vai em cima do processador, antes do cooler.',
+ cooler:'O cooler fica por cima do processador, para tirar o calor dele.',
+ ram:'A memória RAM vai nos slots compridos e finos ao lado do processador.',
+ ssd:'O SSD de 2,5" fica nas baias de armazenamento, na lateral do gabinete.',
+ nvme:'O SSD M.2 encaixa direto na placa-mãe, no slot pequeno entre o processador e a placa de vídeo.',
+ hd:'O HD de 3,5" fica na gaiola de discos, em cima da cobertura da fonte.',
+ gpu:'A placa de vídeo vai no slot PCI Express comprido, abaixo do processador.',
+ wifi:'A placa Wi-Fi vai num slot PCI Express curto, na parte de baixo da placa-mãe.',
+ fan:'As ventoinhas ficam na frente do gabinete, puxando ar para dentro.',
+ psu:'A fonte fica na parte de baixo do gabinete e alimenta todas as peças.',
+ c24:'O cabo de 24 pinos liga a fonte ao conector comprido na borda da placa-mãe.',
+ c8:'O cabo de 8 pinos alimenta o processador, no canto superior da placa-mãe.',
+ cpcie:'O cabo PCIe liga a fonte à placa de vídeo, na borda dela.',
+ csata:'O cabo SATA liga os discos às portas SATA, no canto de baixo da placa-mãe.'};
+const CERTO={
+ cpu:'Processador instalado. Dica: alinhe o triângulo dele com o do soquete.',
+ pasta:'Pasta térmica aplicada: uma gota do tamanho de uma ervilha basta.',
+ cooler:'Cooler instalado. A pasta térmica ajuda o calor a passar para ele.',
+ ram:'Memória RAM instalada. Pentes em pares melhoram o desempenho (dual channel).',
+ ssd:'SSD instalado. Ele é muito mais rápido que um HD comum.',
+ nvme:'SSD M.2 instalado. Ele dispensa cabos e é ainda mais rápido.',
+ hd:'HD instalado. Ótimo para guardar muitos arquivos por pouco dinheiro.',
+ gpu:'Placa de vídeo instalada. Ela cuida dos gráficos e dos jogos.',
+ wifi:'Placa Wi-Fi instalada. Lembre de ligar as antenas nela.',
+ fan:'Ventoinha instalada. Ar fresco entrando mantém as peças frias.',
+ psu:'Fonte instalada. Confira se a potência aguenta todas as peças.',
+ c24:'Cabo de 24 pinos ligado: é ele que dá energia à placa-mãe.',
+ c8:'Cabo de 8 pinos ligado: energia extra para o processador.',
+ cpcie:'Cabo PCIe ligado: placas de vídeo potentes pedem energia própria.',
+ csata:'Cabo SATA ligado: ele leva os dados dos discos para a placa-mãe.'};
+const D={cpu:[64,64],pasta:[64,64],cooler:[100,100],ram:[15,128],gpu:[240,52],ssd:[76,54],nvme:[100,22],hd:[84,58],wifi:[100,20],fan:[80,80],psu:[190,110],c24:[22,82],c8:[38,24],cpcie:[44,15],csata:[60,26],
+ ddr3:[15,128],teclado:[110,40],mouse:[40,60],pendrive:[30,72],hdmi:[100,24],roteador:[90,52],bateria:[90,50],ide:[76,54],disquete:[56,56]};
+const DEC=['ddr3','teclado','mouse','pendrive','hdmi','roteador','bateria','ide','disquete'];
+const R=(a,b)=>Array.from({length:a},(_,i)=>b(i)).join('');
+const fan=(cx,cy,r,n,c)=>{let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0f1518" stroke="#6a7b84" stroke-width="1.2"/>`;
+ for(let i=0;i<n;i++)s+=`<ellipse cx="${cx}" cy="${cy-r*.5}" rx="${r*.2}" ry="${r*.46}" fill="${c}" transform="rotate(${i*360/n} ${cx} ${cy}) rotate(18 ${cx} ${cy-r*.5})"/>`;
+ return s+`<circle cx="${cx}" cy="${cy}" r="${r*.24}" fill="#2b3a40" stroke="#6a7b84"/><circle cx="${cx}" cy="${cy}" r="${r*.09}" fill="#d29a52"/>`};
+const plug=(w,h,cols,rows)=>`<rect width="${w}" height="${h}" rx="2" fill="#e9edef" stroke="#8a99a1"/>`+R(cols*rows,i=>`<rect x="${2+(i%cols)*((w-4)/cols)+1}" y="${2+Math.floor(i/cols)*((h-4)/rows)+1}" width="${(w-4)/cols-2}" height="${(h-4)/rows-2}" fill="#10161a"/>`);
+const ICON={
+ cpu:'<rect width="64" height="64" rx="3" fill="#2f7a4f" stroke="#1c4d32" stroke-width="1.5"/><rect x="6" y="6" width="52" height="52" rx="3" fill="url(#gMetal)" stroke="#7d8a90"/><rect x="15" y="26" width="34" height="3" fill="#7d8a90"/><rect x="15" y="33" width="24" height="2" fill="#97a3a9"/><rect x="15" y="39" width="30" height="2" fill="#97a3a9"/><path d="M1 1h13L1 14z" fill="#e8c06a"/><g fill="#c98a3d"><rect x="2" y="30" width="2" height="4"/><rect x="60" y="30" width="2" height="4"/><rect x="30" y="60" width="4" height="2"/><rect x="30" y="2" width="4" height="2"/></g>',
+ pasta:'<g transform="rotate(-35 32 32)"><rect x="8" y="26" width="36" height="12" rx="3" fill="#cfd6d9" stroke="#7d8a90"/><rect x="44" y="29" width="14" height="6" fill="#9aa3a8"/><rect x="2" y="24" width="6" height="16" rx="2" fill="#d29a52"/><circle cx="61" cy="32" r="3" fill="#9aa3a8"/></g>',
+ cooler:'<rect x="2" y="2" width="96" height="96" rx="8" fill="url(#gMetal)" stroke="#7d8a90"/>'+R(12,i=>`<path d="M6 ${12+i*7}h88" stroke="#98a3a9"/>`)+'<g fill="#c97f45"><circle cx="22" cy="6" r="3.5"/><circle cx="42" cy="6" r="3.5"/><circle cx="62" cy="6" r="3.5"/><circle cx="82" cy="6" r="3.5"/></g><rect x="10" y="10" width="80" height="80" rx="10" fill="#1f282d" stroke="#0f1518" stroke-width="2"/>'+fan(50,50,36,9,'#7fb8d6')+'<g fill="#6a7b84"><circle cx="16" cy="16" r="2.5"/><circle cx="84" cy="16" r="2.5"/><circle cx="16" cy="84" r="2.5"/><circle cx="84" cy="84" r="2.5"/></g>',
+ ram:'<rect width="15" height="128" rx="2" fill="#12161a"/><rect x="1" y="2" width="13" height="108" rx="1.5" fill="url(#gDark)" stroke="#5b6b73" stroke-width=".8"/>'+R(12,i=>`<path d="M1.5 ${22+i*7}h12" stroke="#55656d"/>`)+'<rect x="1" y="2" width="13" height="9" rx="1.5" fill="#d29a52"/><rect x="3.5" y="48" width="8" height="30" fill="#cfd6d9"/><rect x="0" y="110" width="15" height="18" fill="#1f6a45"/><path d="M2 116v10M4.6 116v10M7 116v10M9.5 116v10M12 116v10" stroke="#e8c06a" stroke-width="1.5"/><rect x="6" y="124" width="3" height="4" fill="#12161a"/>',
+ gpu:'<rect width="240" height="52" rx="6" fill="url(#gDark)" stroke="#5b6b73" stroke-width="1.5"/><rect x="10" y="3" width="200" height="2" fill="#d29a52"/>'+fan(52,27,20,7,'#6fb8d6')+fan(120,27,20,7,'#6fb8d6')+fan(188,27,20,7,'#6fb8d6')+'<rect width="6" height="52" fill="url(#gMetal)"/><rect x="24" y="48" width="130" height="4" fill="url(#gGold)"/><rect x="206" y="0" width="28" height="4" fill="#111"/>',
+ ssd:'<rect width="76" height="54" rx="4" fill="url(#gMetal)" stroke="#6b7d86" stroke-width="1.5"/><rect x="8" y="10" width="60" height="28" rx="2" fill="#1f282d"/><rect x="14" y="16" width="30" height="3" fill="#cfd6d9"/><rect x="14" y="23" width="40" height="2" fill="#7d8a90"/><rect x="14" y="29" width="22" height="2" fill="#7d8a90"/><rect x="48" y="49" width="24" height="5" fill="#111"/><g fill="#7d8a90"><circle cx="5" cy="5" r="2"/><circle cx="71" cy="5" r="2"/><circle cx="5" cy="49" r="2"/><circle cx="71" cy="49" r="2"/></g>',
+ nvme:'<rect width="100" height="22" rx="2" fill="#1f6a45" stroke="#14543a"/><rect x="10" y="4" width="16" height="14" fill="#12161a"/><rect x="30" y="4" width="16" height="14" fill="#12161a"/><rect x="50" y="4" width="16" height="14" fill="#12161a"/><rect x="72" y="4" width="14" height="14" fill="#cfd6d9"/><rect x="94" y="3" width="6" height="16" fill="url(#gGold)"/><circle cx="4" cy="11" r="3" fill="#0b0f12"/>',
+ hd:'<rect width="84" height="58" rx="4" fill="url(#gMetal)" stroke="#6b7d86" stroke-width="1.5"/><rect x="8" y="8" width="52" height="34" rx="2" fill="#2b3a40"/><rect x="12" y="13" width="28" height="3" fill="#cfd6d9"/><rect x="12" y="20" width="40" height="2" fill="#7d8a90"/><circle cx="68" cy="26" r="10" fill="#aab4ba" stroke="#6b7d86"/><circle cx="68" cy="26" r="3" fill="#6b7d86"/><rect x="50" y="52" width="30" height="6" fill="#111"/><g fill="#7d8a90"><circle cx="5" cy="5" r="2"/><circle cx="79" cy="5" r="2"/><circle cx="5" cy="53" r="2"/></g>',
+ wifi:'<rect width="100" height="20" rx="2" fill="#1f6a45" stroke="#14543a"/><rect width="5" height="20" fill="url(#gMetal)"/><rect x="14" y="4" width="26" height="12" fill="#12161a"/><rect x="46" y="5" width="12" height="10" fill="#cfd6d9"/><circle cx="76" cy="6" r="3" fill="url(#gGold)"/><circle cx="76" cy="14" r="3" fill="url(#gGold)"/><rect x="84" y="15" width="14" height="5" fill="url(#gGold)"/>',
+ fan:'<rect width="80" height="80" rx="8" fill="#1b2328" stroke="#0b1114" stroke-width="2"/>'+fan(40,40,34,9,'#7fb8d6')+'<circle cx="40" cy="40" r="37" fill="none" stroke="#4fd0d6" stroke-width="2" opacity=".5"/>',
+ psu:'<rect width="190" height="110" rx="6" fill="url(#gDark)" stroke="#6b7d86" stroke-width="2"/><circle cx="62" cy="55" r="46" fill="#0f1518" stroke="#8a99a1" stroke-width="2"/><g fill="none" stroke="#4a5a62" stroke-width="2"><circle cx="62" cy="55" r="37"/><circle cx="62" cy="55" r="28"/><circle cx="62" cy="55" r="19"/><path d="M62 9v92M16 55h92M29 22l66 66M95 22l-66 66"/></g><circle cx="62" cy="55" r="7" fill="#54666e"/><rect x="118" y="14" width="62" height="44" rx="3" fill="#cfd6d9"/><rect x="124" y="22" width="34" height="3" fill="#7d8a90"/><rect x="124" y="30" width="46" height="2" fill="#97a3a9"/><rect x="124" y="36" width="40" height="2" fill="#97a3a9"/><circle cx="168" cy="47" r="6" fill="#d29a52"/><path d="M120 86h70" stroke="#0b0f12" stroke-width="9"/><rect x="164" y="80" width="22" height="12" rx="2" fill="#e9edef"/>',
+ c24:plug(22,82,2,12)+'<path d="M3 0v-6M19 0v-6" stroke="#222"/>',
+ c8:plug(38,24,4,2),cpcie:plug(44,15,4,2),
+ csata:'<rect width="60" height="26" rx="3" fill="#c0392b" stroke="#7b241c"/><rect x="6" y="6" width="30" height="14" fill="#10161a"/><rect x="40" y="9" width="14" height="8" fill="#e9edef"/>',
+ ddr3:'<rect width="15" height="128" rx="2" fill="#1f6a45" stroke="#14543a"/>'+R(6,i=>`<rect x="3" y="${8+i*16}" width="9" height="11" fill="#12161a"/>`)+'<path d="M2 112v14M4.6 112v14M7 112v14M9.5 112v14M12 112v14" stroke="#e8c06a" stroke-width="1.5"/><rect x="3" y="124" width="3" height="4" fill="#3a4952"/>',
+ teclado:'<rect width="110" height="40" rx="4" fill="#d9dde0" stroke="#7d8a90"/>'+R(3,r=>R(12,c=>`<rect x="${4+c*8.6}" y="${5+r*11}" width="7" height="9" rx="1" fill="#4a5a62"/>`))+'<rect x="22" y="33" width="66" height="5" rx="1" fill="#4a5a62"/>',
+ mouse:'<rect x="2" y="2" width="36" height="56" rx="17" fill="#cfd6d9" stroke="#7d8a90"/><path d="M20 2v24M2 26h36" stroke="#7d8a90"/><rect x="17" y="8" width="6" height="12" rx="3" fill="#4a5a62"/>',
+ pendrive:'<rect x="3" y="26" width="24" height="44" rx="4" fill="#2b6fb5"/><rect x="7" y="2" width="16" height="26" fill="#cfd6d9" stroke="#7d8a90"/><rect x="10" y="6" width="3" height="4" fill="#4a5a62"/><rect x="17" y="6" width="3" height="4" fill="#4a5a62"/><circle cx="15" cy="60" r="3" fill="#cfd6d9"/>',
+ hdmi:'<path d="M30 12h70" stroke="#10161a" stroke-width="5"/><rect x="2" y="3" width="32" height="18" rx="2" fill="#aab4ba" stroke="#7d8a90"/><path d="M6 8h24l-3 8H9z" fill="#10161a"/>',
+ roteador:'<rect x="4" y="24" width="82" height="26" rx="4" fill="#26323a" stroke="#5b6b73"/><path d="M16 24L10 2M74 24L80 2" stroke="#4a5a62" stroke-width="4"/><g fill="#2e8b57"><circle cx="18" cy="37" r="2.5"/><circle cx="28" cy="37" r="2.5"/><circle cx="38" cy="37" r="2.5"/></g><rect x="56" y="33" width="24" height="8" fill="#10161a"/>',
+ bateria:'<rect x="2" y="4" width="86" height="42" rx="5" fill="#2b3a40" stroke="#5b6b73"/><rect x="10" y="12" width="46" height="26" fill="#cfd6d9"/><rect x="62" y="12" width="20" height="26" fill="url(#gGold)"/><path d="M16 20h30M16 28h22" stroke="#7d8a90" stroke-width="2"/>',
+ ide:'<rect width="76" height="54" rx="4" fill="url(#gMetal)" stroke="#6b7d86" stroke-width="1.5"/><rect x="8" y="8" width="44" height="30" rx="2" fill="#1f282d"/><rect x="12" y="14" width="26" height="3" fill="#cfd6d9"/><rect x="40" y="46" width="34" height="8" fill="#10161a"/>'+R(20,i=>`<rect x="${42+i*1.6}" y="47" width=".8" height="6" fill="#d29a52"/>`),
+ disquete:'<rect width="56" height="56" rx="3" fill="#2b3a40" stroke="#10161a"/><rect x="10" y="2" width="30" height="18" fill="#aab4ba"/><rect x="30" y="4" width="6" height="12" fill="#2b3a40"/><rect x="8" y="30" width="40" height="24" rx="2" fill="#e9edef"/><path d="M12 38h32M12 44h24" stroke="#7d8a90"/>'};
+const PL='<ellipse cx="32" cy="32" rx="9" ry="8" fill="#9aa3a8" stroke="#6b757a"/><circle cx="29" cy="29" r="2.5" fill="#cfd6d9"/>';
+document.getElementById('defs').innerHTML=
+ '<linearGradient id="gCase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#434f56"/><stop offset="1" stop-color="#1a2126"/></linearGradient>'+
+ '<linearGradient id="gPcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#206050"/><stop offset="1" stop-color="#133a31"/></linearGradient>'+
+ '<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".5" stop-color="#aeb7bc"/><stop offset="1" stop-color="#e3e8ea"/></linearGradient>'+
+ '<linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46535a"/><stop offset="1" stop-color="#1d262b"/></linearGradient>'+
+ '<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d28a"/><stop offset="1" stop-color="#b98334"/></linearGradient>'+
+ '<pattern id="pPins" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#10161a"/><circle cx="2" cy="2" r=".9" fill="#c9a14d"/></pattern>'+
+ Object.keys(ICON).map(t=>`<symbol id="i-${t}" viewBox="0 0 ${D[t][0]} ${D[t][1]}" preserveAspectRatio="none">${ICON[t]}</symbol>`).join('')+
+ `<symbol id="i-pp" viewBox="0 0 64 64" preserveAspectRatio="none">${PL}</symbol>`;
+// detalhes extras da placa e montagens vazias das ventoinhas
+document.getElementById('fans').innerHTML=[300,390,480].map(cy=>`<rect x="336" y="${cy-40}" width="80" height="80" rx="8" fill="#1b2328" stroke="#0b1114" stroke-width="2"/><circle cx="376" cy="${cy}" r="34" fill="#0f1518" stroke="#2b353b" stroke-width="2"/><g fill="#6a7b84"><circle cx="342" cy="${cy-34}" r="2.5"/><circle cx="410" cy="${cy-34}" r="2.5"/><circle cx="342" cy="${cy+34}" r="2.5"/><circle cx="410" cy="${cy+34}" r="2.5"/></g>`).join('');
+document.getElementById('deco').innerHTML=
+ R(7,i=>`<circle cx="${125+i*12}" cy="187" r="4" fill="#8a99a1" stroke="#4a5a62"/><path d="M${121+i*12} 187h8M${125+i*12} 183v8" stroke="#4a5a62" stroke-width=".8"/>`)+
+ '<g fill="#10161a" stroke="#3a4952"><rect x="100" y="78" width="9" height="9"/><rect x="205" y="78" width="9" height="9"/><rect x="100" y="178" width="9" height="9"/><rect x="62" y="196" width="9" height="9"/><rect x="190" y="150" width="9" height="9"/></g>'+
+ '<rect x="170" y="296" width="20" height="14" rx="1" fill="#10161a" stroke="#5b6b73"/><rect x="230" y="360" width="26" height="10" fill="#10161a" stroke="#5b6b73"/>'+R(6,i=>`<circle cx="${234+i*4.4}" cy="365" r="1" fill="#c9a14d"/>`)+'<rect x="200" y="318" width="40" height="6" rx="2" fill="#d9dde0" stroke="#8a99a1"/>';
+const $=id=>document.getElementById(id);
+// encaixes: o cooler fica por baixo do processador e da pasta (que ficam por cima dele)
+const SL=[
+ {t:'cooler',x:107,y:82},{t:'cpu',x:125,y:100},{t:'pasta',x:125,y:100,off:1},
+ ...[0,1,2,3].map(i=>({t:'ram',x:235+21*i,y:52})),
+ {t:'nvme',x:80,y:200},{t:'gpu',x:52,y:262},{t:'wifi',x:62,y:326},
+ {t:'ssd',x:339,y:64},{t:'ssd',x:339,y:128},
+ {t:'fan',x:336,y:260},{t:'fan',x:336,y:350},{t:'fan',x:336,y:440},
+ {t:'hd',x:236,y:408},{t:'hd',x:236,y:472},{t:'psu',x:36,y:410},
+ {t:'c24',x:299,y:192},{t:'c8',x:54,y:38},{t:'cpcie',x:232,y:246},{t:'csata',x:258,y:344}];
+const CAB={c24:['M310 274C334 300 334 360 300 400',12],c8:['M73 62C40 100 38 330 56 400',8],cpcie:['M254 261C262 330 258 360 262 400',7],csata:['M288 370C288 380 286 390 288 400',5]};
+const BASE={
+ 1:['cpu','pasta','cooler','ram','ssd','psu','c24','c8'],
+ 2:['cpu','pasta','cooler','ram','ram','ssd','gpu','psu','c24','c8','cpcie','fan'],
+ 3:['cpu','pasta','cooler','ram','ram','ram','ram','ssd','ssd','nvme','hd','gpu','psu','c24','c8','cpcie','csata','fan','fan','fan','wifi']};
+// cada nível dobra a dificuldade: mais peças, o dobro de peças erradas, menos erros e menos tempo
+function cfg(L){
+ const parts=BASE[Math.min(L,3)].slice();if(L>=4)parts.push('hd');
+ const nd=Math.min(30,2*2**(L-1));
+ const dec=Array.from({length:nd},(_,i)=>DEC[i%DEC.length]);
+ return{L,mult:2**(L-1),parts,dec,
+  maxE:L===1?6:L===2?5:L===3?4:L===4?3:L<7?2:1,
+  tempo:Math.max(60,Math.round(parts.length*18/(1+.25*(L-1)))),
+  dica:L<=3,nomes:L<=3,rotulos:L<=5};
+}
+let C,nv=1,total=0,usa=false,erros=0,colocadas=0,sel=null,t0=0,timer=null,ajudou=false,tempoRest=0,have={},pts=0,acabou=false;
+function el(tag,at,pai){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(pai)pai.appendChild(e);return e}
+function dizer(t,c){const m=$('msg');m.textContent=t;m.className=c||''}
+function placar(){$('err').textContent=erros;$('maxe').textContent=C.maxE;$('pts').textContent=pts;$('nv').textContent=C.L;$('dif').textContent='x'+C.mult}
+function mini(t){
+ const [w,h]=D[t];const rot=t==='ram'||t==='ddr3';
+ const vw=rot?h:w,vh=rot?w:h;const k=rot?.85:Math.min(120/vw,70/vh,2.2);
+ const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${vw} ${vh}`);s.setAttribute('width',vw*k);s.setAttribute('height',vh*k);
+ const u=el('use',{href:'#i-'+t,width:w,height:h},s);if(rot)u.setAttribute('transform',`translate(0,${w}) rotate(-90)`);
+ return s}
+function carregar(L){
+ C=cfg(L);nv=L;erros=0;colocadas=0;sel=null;ajudou=false;usa=false;acabou=false;have={};clearInterval(timer);
+ tempoRest=C.tempo;$('tempo').textContent=C.tempo;
+ $('pulseira').className='';$('pulseira').textContent='Colocar pulseira antiestática';$('bandeja').classList.add('travada');
+ $('caso').classList.remove('rot');$('ajuda').setAttribute('aria-pressed','false');$('ajuda').textContent='Mostrar nomes dos encaixes';$('ajuda').style.display=C.rotulos?'':'none';
+ $('cabos').innerHTML='';
+ const g=$('slots');g.innerHTML='';
+ SL.forEach(s=>{
+  const [w,h]=D[s.t];
+  const gr=el('g',{class:'slot'+(s.off?' off':''),tabindex:0,role:'button','aria-label':'Encaixe vazio'},g);gr.dataset.tipo=s.t;gr._b=[s.x,s.y,w,h];
+  el('rect',{class:'forma',x:s.x,y:s.y,width:w,height:h,rx:s.t==='cooler'?10:4},gr);
+  const tx=el('text',{class:'lbl',x:s.x+w/2,y:s.y+h/2+3},gr);tx.textContent=T[s.t];
+  if(s.t==='ram')tx.setAttribute('transform',`rotate(-90 ${s.x+w/2} ${s.y+h/2})`);
+  gr.onclick=()=>{if(sel)colocar(sel,gr)};
+  gr.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&sel){e.preventDefault();colocar(sel,gr)}};
+ });
+ const band=$('bandeja');band.innerHTML='';total=C.parts.length;
+ C.parts.concat(C.dec).sort(()=>Math.random()-.5).forEach(t=>{
+  const p=document.createElement('div');p.className='peca';p.tabIndex=0;p.dataset.tipo=t;p.setAttribute('role','button');p.setAttribute('aria-label',T[t]);
+  p.appendChild(mini(t));if(C.nomes)p.appendChild(document.createTextNode(T[t]));
+  arrastar(p);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();escolher(p)}};
+  band.appendChild(p)});
+ placar();dizer('Nível '+L+' (dificuldade x'+C.mult+'): monte o PC com '+total+' peças. Na bandeja há '+C.dec.length+' peças que não pertencem à montagem. Primeiro, coloque a pulseira antiestática.');
+}
+function errar(s,t){
+ erros++;placar();dizer(t+' ('+erros+'/'+C.maxE+' erros)','bad');
+ if(s){s.classList.add('erro');setTimeout(()=>s.classList.remove('erro'),450)}
+ if(erros>C.maxE)falhar('Você passou do limite de '+C.maxE+' erro(s).');
+}
+function escolher(p){
+ if(sel)sel.classList.remove('sel');
+ if(sel===p){sel=null;return}
+ sel=p;p.classList.add('sel');
+ const v=document.querySelectorAll('.slot:not(.cheio):not(.off)');v.forEach(s=>s.classList.add('alvo'));
+ setTimeout(()=>v.forEach(s=>s.classList.remove('alvo')),500);
+}
+function arrastar(p){
+ let ini=null,gh=null;
+ p.addEventListener('pointerdown',e=>{ini={x:e.clientX,y:e.clientY};p.setPointerCapture(e.pointerId)});
+ p.addEventListener('pointermove',e=>{
+  if(!ini)return;
+  if(!gh&&Math.hypot(e.clientX-ini.x,e.clientY-ini.y)>6){gh=p.cloneNode(true);gh.className='peca fantasma';document.body.appendChild(gh)}
+  if(gh){gh.style.left=e.clientX+'px';gh.style.top=e.clientY+'px'}});
+ p.addEventListener('pointerup',e=>{
+  if(!ini)return;
+  if(gh){gh.remove();gh=null;const a=document.elementFromPoint(e.clientX,e.clientY);const s=a&&a.closest&&a.closest('.slot');if(s)colocar(p,s)}
+  else escolher(p);
+  ini=null});
+ p.addEventListener('pointercancel',()=>{if(gh)gh.remove();gh=null;ini=null});
+}
+function prereq(t){
+ const h=k=>have[k]>0;
+ if((t==='pasta'||t==='cooler')&&!h('cpu'))return'Instale o processador primeiro.';
+ if(t==='cooler'&&!h('pasta'))return'Passe a pasta térmica no processador antes do cooler.';
+ if(['c24','c8','csata','cpcie'].includes(t)&&!h('psu'))return'Os cabos saem da fonte: instale a fonte primeiro.';
+ if(t==='cpcie'&&!h('gpu'))return'Instale a placa de vídeo antes de ligar o cabo dela.';
+ return null}
+function colocar(p,s){
+ if(acabou)return;
+ if(!usa){dizer('Coloque a pulseira antiestática antes de tocar nas peças.','bad');return}
+ const t=p.dataset.tipo;
+ if(DEC.includes(t)){errar(s,t==='ddr3'?'Memória DDR3 é de outra geração: não encaixa nos slots DDR4 desta placa.':t==='ide'?'Esse HD usa conector IDE, antigo e incompatível com esta placa.':T[t]+' não faz parte da montagem interna do PC.');return}
+ const pre=prereq(t);if(pre){errar(s,pre);return}
+ if(s.dataset.tipo!==t){errar(s,'Essa peça não vai aí.'+(C.dica?' '+DICA[t]:''));return}
+ const [x,y,w,h]=s._b;el('use',{href:'#i-'+(t==='pasta'?'pp':t),x,y,width:w,height:h},s);
+ s.classList.add('cheio');s.setAttribute('aria-label',T[t]+' instalado(a)');p.classList.add('usada');p.classList.remove('sel');sel=null;
+ have[t]=(have[t]||0)+1;
+ if(t==='cpu')document.querySelector('.slot[data-tipo="pasta"]').classList.remove('off');
+ if(CAB[t]){const [d,wd]=CAB[t];el('path',{d,fill:'none',stroke:'#0b0f12','stroke-width':wd,'stroke-linecap':'round'},$('cabos'));el('path',{d,fill:'none',stroke:'#34424a','stroke-width':Math.max(2,wd/4),'stroke-linecap':'round',opacity:.7},$('cabos'))}
+ colocadas++;dizer('Certo! '+CERTO[t],'ok');
+ if(colocadas===total)terminar();
+}
+function fim(tit,est,txt,prox){
+ clearInterval(timer);acabou=true;
+ $('fimT').textContent=tit;$('fimE').textContent='★'.repeat(est)+'☆'.repeat(3-est);$('fimP').textContent=txt;
+ $('next').style.display=prox?'':'none';$('next').textContent='Nível '+(nv+1)+': dificuldade x'+2**nv;$('again').textContent=prox?'Repetir nível':'Tentar de novo';
+ $('fim').classList.add('on');
+}
+function falhar(m){fim('Não deu desta vez',0,m,false)}
+function terminar(){
+ let est=erros===0?3:erros<=Math.ceil(C.maxE/2)?2:1;if(ajudou)est=Math.min(est,2);
+ const ganho=(100-10*erros)*C.mult+Math.max(0,Math.round(tempoRest));pts+=ganho;placar();
+ fim('Nível '+C.L+' concluído!',est,'+'+ganho+' pontos ('+erros+' erro(s), sobraram '+Math.max(0,Math.round(tempoRest))+'s). No próximo nível a dificuldade dobra!'+(ajudou?' (usou os nomes dos encaixes)':''),true);
+}
+$('pulseira').onclick=()=>{
+ if(usa||acabou)return;usa=true;$('pulseira').className='on';$('pulseira').textContent='Pulseira colocada ✔';
+ $('bandeja').classList.remove('travada');
+ dizer('Pulseira colocada. Agora monte o PC: arraste as peças para dentro do gabinete.','ok');
+ t0=Date.now();timer=setInterval(()=>{tempoRest=C.tempo-(Date.now()-t0)/1000;$('tempo').textContent=Math.max(0,Math.ceil(tempoRest));if(tempoRest<=0)falhar('O tempo acabou.')},250);
+};
+$('ajuda').onclick=()=>{
+ const on=$('caso').classList.toggle('rot');if(on)ajudou=true;
+ $('ajuda').setAttribute('aria-pressed',on);$('ajuda').textContent=on?'Esconder nomes dos encaixes':'Mostrar nomes dos encaixes';
+};
+$('reiniciar').onclick=()=>{$('fim').classList.remove('on');carregar(nv)};
+$('again').onclick=()=>{$('fim').classList.remove('on');carregar(nv)};
+$('next').onclick=()=>{$('fim').classList.remove('on');carregar(nv+1)};
+carregar(1);
+</script>
+</body>
+</html>
