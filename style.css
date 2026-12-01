@@ -79,3 +79,12 @@
     @media(max-width:1050px){.nav{flex-wrap:wrap}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module-card:first-child{grid-row:span 2}.module-card:first-child .module-photo{height:100%;min-height:270px;flex:1}.module-card:first-child .module-body{flex:none}}
     @media(max-width:700px){.site-shell{padding:0 20px}.edition-strip span:last-child,.masthead-note{display:none}.masthead{padding:24px 0}.brand-mark{width:43px;height:43px}.brand-mark svg{width:25px;height:25px}.brand-title{font-size:clamp(30px,8vw,45px)}.brand-subtitle{font-size:8px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:100%;left:-20px;right:-20px;z-index:5;background:var(--light);padding:13px 20px 20px;border-bottom:2px solid var(--ink);flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:10px 0}.home-intro{grid-template-columns:1fr;gap:27px;padding:48px 0 39px}.home-intro h1{font-size:clamp(52px,12vw,76px)}.module-grid{grid-template-columns:1fr;margin-bottom:55px}.module-card:first-child{grid-column:auto;grid-row:auto}.module-card:first-child .module-photo{height:230px;min-height:0;flex:none}.module-photo{height:210px}.module-card:first-child .module-body,.module-body{padding:18px 8px 5px}.module-card:first-child h2{font-size:45px}.category-view,.about-view{padding:38px 0 70px}.back-link{margin-bottom:30px}.category-hero{grid-template-columns:1fr;gap:30px}.category-image{height:270px}.content-columns,.about-grid{grid-template-columns:1fr}.site-footer{flex-direction:column}.footer-right{text-align:left}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Jogo incorporado na editoria Jogos */
+.game-embed{margin-top:54px;border-top:2px solid var(--ink);padding-top:22px}
+.game-embed-heading{margin-bottom:18px}
+.game-embed-heading .eyebrow{margin-bottom:8px}
+.game-embed-heading h2{font:500 clamp(32px,4vw,48px)/1 "Newsreader",serif;letter-spacing:-.04em;margin:0 0 8px}
+.game-embed-heading p:last-child{color:var(--muted);font-size:14px;margin:0}
+.game-embed iframe{display:block;width:100%;height:880px;border:1px solid var(--line);background:#14202e}
+@media(max-width:700px){.game-embed{margin-top:38px}.game-embed iframe{height:900px}}
