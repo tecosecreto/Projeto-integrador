@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechWorld | Projeto Integrador</title>
+<style>
+:root{--bg:#080d1b;--panel:#111a2e;--panel2:#172440;--text:#edf3ff;--muted:#aab8d2;--blue:#58b7ff;--purple:#a78bfa;--green:#65e6b2;--line:#263653}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b2850 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.top{position:sticky;top:0;z-index:10;background:#080d1beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;font-size:1.25rem;letter-spacing:.08em}.brand span{color:var(--blue)}.links{display:flex;gap:22px;color:var(--muted);font-size:.92rem}.links a:hover{color:white}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px}
+.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.eyebrow{color:var(--green);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.02;margin:14px 0 20px;letter-spacing:-.05em}.hero h1 span{background:linear-gradient(90deg,var(--blue),var(--purple));-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.08rem;max-width:600px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#299de8,#8468e9);color:white}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.visual{min-height:330px;border:1px solid #34466c;border-radius:28px;background:linear-gradient(145deg,#17294b,#10182d 65%);padding:28px;position:relative;overflow:hidden;box-shadow:0 25px 80px #0006}.orb{position:absolute;width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#45baff88,#a78bfa66);filter:blur(3px);right:-40px;top:-40px}.network{position:relative;height:270px;display:grid;place-items:center}.node{position:absolute;border:1px solid #6bbdff88;background:#142644;padding:12px 16px;border-radius:14px;box-shadow:0 8px 30px #0005;font-weight:700}.node.center{background:linear-gradient(120deg,#2169a2,#5b4ca0);font-size:1.1rem;padding:20px}.n1{top:8px;left:5%}.n2{top:22px;right:4%}.n3{bottom:12px;left:8%}.n4{bottom:15px;right:5%}.line{position:absolute;height:2px;background:linear-gradient(90deg,var(--blue),var(--purple));width:34%;opacity:.8}.l1{transform:rotate(32deg);left:14%;top:35%}.l2{transform:rotate(-32deg);right:14%;top:35%}.l3{transform:rotate(-30deg);left:14%;bottom:30%}.l4{transform:rotate(30deg);right:14%;bottom:30%}
+section{padding:58px 0;scroll-margin-top:80px}.section-head{max-width:720px;margin-bottom:28px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:7px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(160deg,#14213a,#0f1729);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#578cc4}.icon{font-size:1.7rem}.card h3{margin:10px 0 6px}.card p{color:var(--muted);margin:0 0 14px;font-size:.95rem}.tag{display:inline-block;border:1px solid #395477;border-radius:999px;padding:4px 9px;color:#b8dcff;font-size:.75rem}
+.lesson{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch}.info,.activity{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel)}.info p,.info li{color:var(--muted)}.info ul{padding-left:20px}.activity{background:linear-gradient(145deg,#182747,#111a2e)}.activity h3{margin-top:0}.question{font-weight:800;margin:15px 0}.choices{display:grid;gap:9px}.choice{background:#0c1528;border:1px solid #344766;color:var(--text);padding:12px 14px;text-align:left;border-radius:11px;cursor:pointer}.choice:hover{border-color:var(--blue)}.feedback{margin-top:13px;padding:12px;border-radius:10px;background:#0c1528;color:var(--muted);min-height:48px}.feedback.good{border:1px solid #368c70;color:#a8f4d3}.feedback.bad{border:1px solid #a45b68;color:#ffc2ca}.mini{font-size:.82rem;color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:18px}.step{padding:13px 8px;text-align:center;border-radius:12px;background:#0c1528;border:1px solid var(--line);font-size:.85rem}.step b{display:block;color:var(--blue);font-size:1.15rem}.callout{border:1px solid #3d5b86;background:linear-gradient(100deg,#142a48,#241e45);padding:22px;border-radius:18px;margin-top:18px}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}.footer strong{color:white}
+@media(max-width:800px){.hero,.lesson{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.links{display:none;position:absolute;top:72px;left:0;right:0;background:#0b1222;padding:18px 4%;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.hero{padding-top:48px}.visual{min-height:290px}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero h1{font-size:2.7rem}.visual{padding:15px}.node{font-size:.75rem;padding:9px}.node.center{font-size:.9rem}.steps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap">
+<a class="brand" href="#inicio">TECH<span>WORLD</span></a>
+<div class="links" id="links"><a href="#trilhas">Conteúdos</a><a href="#redes">Redes</a><a href="#seguranca">Segurança</a><a href="#administracao">Servidores</a><a href="#ciber">Cibersegurança</a></div>
+<button class="menu" onclick="document.getElementById('links').classList.toggle('open')">Menu ☰</button>
+</nav></header>
+<main>
+<section class="wrap hero" id="inicio">
+<div><div class="eyebrow">Tecnologia da Informação</div><h1>O mundo está <span>conectado.</span></h1><p>Descubra como os dispositivos conversam, como os jogos funcionam online e quais cuidados ajudam a manter seus dados protegidos.</p><div class="actions"><a class="btn" href="#trilhas">Explorar conteúdos ↓</a><a class="btn secondary" href="#desafios">Experimentar desafios</a></div></div>
+<div class="visual"><div class="orb"></div><div class="network"><div class="line l1"></div><div class="line l2"></div><div class="line l3"></div><div class="line l4"></div><div class="node n1">📱 Celular</div><div class="node n2">💻 Computador</div><div class="node n3">🎮 Console</div><div class="node n4">🖨️ Impressora</div><div class="node center">☁️ REDE</div></div></div>
+</section>
+<section class="wrap" id="trilhas"><div class="section-head"><div class="eyebrow">Navegue pelas trilhas</div><h2>Aprenda explorando</h2><p>Quatro áreas que se complementam para explicar a tecnologia presente no nosso dia a dia.</p></div>
+<div class="grid">
+<a class="card" href="#redes"><div class="icon">🌐</div><h3>Redes de computadores</h3><p>Entenda como dispositivos se conectam e trocam informações.</p><span class="tag">LAN • WAN • IP</span></a>
+<a class="card" href="#seguranca"><div class="icon">🛡️</div><h3>Segurança de redes</h3><p>Conheça práticas para proteger informações e conexões.</p><span class="tag">Phishing • Acesso</span></a>
+<a class="card" href="#administracao"><div class="icon">🖥️</div><h3>Administração de redes</h3><p>Veja como servidores e sistemas oferecem serviços.</p><span class="tag">Linux • Windows Server</span></a>
+<a class="card" href="#ciber"><div class="icon">🔐</div><h3>Cibersegurança</h3><p>Reconheça riscos digitais e aprenda a agir com segurança.</p><span class="tag">Riscos • Vulnerabilidades</span></a>
+<a class="card" href="#desafios"><div class="icon">🎯</div><h3>Desafios interativos</h3><p>Teste seus conhecimentos com situações fictícias.</p><span class="tag">Quiz • Simulação</span></a>
+<a class="card" href="#servidores"><div class="icon">☁️</div><h3>Do servidor ao jogador</h3><p>Acompanhe um exemplo simplificado de comunicação online.</p><span class="tag">Cliente • Servidor</span></a>
+</div></section>
+<section class="wrap" id="redes"><div class="section-head"><div class="eyebrow">01 • Redes de computadores</div><h2>Como os dispositivos se conectam?</h2><p>Uma rede permite que dois ou mais dispositivos troquem informações e compartilhem recursos.</p></div>
+<div class="lesson"><div class="info"><h3>Tipos de rede</h3><ul><li><b>LAN:</b> rede local, como a de uma casa, escola ou escritório.</li><li><b>MAN:</b> conecta redes em uma cidade ou região metropolitana.</li><li><b>WAN:</b> cobre grandes distâncias, podendo conectar países e continentes.</li><li><b>WLAN:</b> rede local sem fio, geralmente usando Wi-Fi.</li></ul><h3>O que é IP?</h3><p>O endereço IP identifica um dispositivo em uma rede e ajuda a encaminhar os dados ao destino correto. Exemplo de IPv4: <b>192.168.1.10</b>.</p><p><b>Exemplo com jogos:</b> quando amigos jogam Minecraft online, seus dispositivos trocam dados pela rede e se comunicam com a infraestrutura que hospeda a partida.</p></div>
+<div class="activity"><h3>🎮 Desafio: que tipo de rede é essa?</h3><p class="mini">Leia a situação e escolha a resposta.</p><div class="question">Computadores de um laboratório estão conectados à mesma rede dentro da escola. Qual tipo combina melhor?</div><div class="choices"><button class="choice" onclick="answer(this,false,'Uma rede que cobre uma área local, como um laboratório, é normalmente uma LAN.')">WAN</button><button class="choice" onclick="answer(this,true,'Isso! LAN é uma rede local, usada em áreas limitadas como casas, escolas e escritórios.')">LAN</button><button class="choice" onclick="answer(this,false,'MAN costuma conectar redes em escala de cidade ou região metropolitana.')">MAN</button></div><div class="feedback" aria-live="polite">Escolha uma alternativa para ver a explicação.</div></div></div></section>
+<section class="wrap" id="seguranca"><div class="section-head"><div class="eyebrow">02 • Segurança de redes</div><h2>Proteja suas informações</h2><p>Segurança da informação reúne medidas para preservar dados contra acesso indevido, alteração, perda ou roubo.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🔒</div><h3>Segurança da informação</h3><p>Use senhas fortes, mantenha programas atualizados, faça cópias de segurança e evite compartilhar dados pessoais. Em jogos, desconfie de ofertas boas demais para ser verdade.</p></div>
+<div class="card"><div class="icon">🎣</div><h3>Phishing e engenharia social</h3><p>Phishing usa mensagens ou páginas falsas para tentar obter informações. Engenharia social manipula pessoas para que revelem dados ou realizem ações.</p></div>
+<div class="card"><div class="icon">🚪</div><h3>Proteção contra invasões</h3><p>Controle de acesso, autenticação, atualizações e monitoramento ajudam a impedir acessos não autorizados a contas e sistemas.</p></div>
+</div>
+<div class="lesson" style="margin-top:20px"><div class="info"><h3>Exemplo: moedas grátis?</h3><p>Você recebe uma mensagem dizendo que ganhou moedas e precisa entrar em um link desconhecido para resgatar o prêmio.</p><p>Antes de clicar, verifique o endereço do site, a origem da mensagem e se a oferta aparece nos canais oficiais do jogo.</p></div>
+<div class="activity"><h3>🕵️ Identifique o golpe</h3><div class="question">Um jogador recebe um e-mail aparentemente enviado pela equipe oficial de um jogo. A mensagem informa que sua conta será suspensa por uma denúncia e apresenta um botão para contestar a decisão. Ao acessar o endereço, ele percebe que o site solicita seu login e uma confirmação por código enviado ao celular.<br><br>O que mais indica uma possível tentativa de phishing?</div><div class="choices"><button class="choice" onclick="answer(this,false,'A existência de uma denúncia, por si só, não comprova que a mensagem seja falsa. É importante analisar o endereço e o que o site solicita.')">A) O e-mail informa que existe uma denúncia contra a conta.</button><button class="choice" onclick="answer(this,true,'Correto! Um link recebido por e-mail que leva a uma página solicitando login e código de autenticação pode ser uma tentativa de roubar as credenciais e assumir o controle da conta.')">B) O site solicita credenciais e código de autenticação por meio de um endereço recebido no e-mail.</button><button class="choice" onclick="answer(this,false,'O nome e o logotipo verdadeiros podem ser copiados por golpistas. Esses elementos não garantem que o e-mail ou o site sejam oficiais.')">C) A mensagem utiliza o nome verdadeiro do jogo e apresenta seu logotipo.</button></div><div class="feedback" aria-live="polite">Escolha uma alternativa para ver a explicação.</div></div></div>
+
+<div class="callout" id="jogo-vovozinha" style="margin-top:22px">
+  <div class="eyebrow">Missão interativa • Phishing e engenharia social</div>
+  <h3>🎮 Ajude Dona Célia a não cair em um golpe</h3>
+  <p>Dona Célia, de 68 anos, usa o celular para acessar serviços bancários e conversar com a família. Você será o guia dela: leia cada situação, escolha o que ela deve fazer e descubra por que cada decisão é segura ou arriscada.</p>
+  <div class="info" style="margin-top:16px">
+    <div class="mini" id="celia-progresso">ETAPA 1 DE 4</div>
+    <h3 id="celia-titulo">Uma mensagem com dados pessoais</h3>
+    <p id="celia-situacao">Dona Célia recebe uma mensagem dizendo ser da central de segurança do banco. O texto cita o primeiro nome dela e os quatro últimos números de seu cartão, afirma que houve uma compra suspeita e pede uma “validação preventiva” em até 15 minutos.</p>
+    <div class="question" id="celia-pergunta">O que você orienta Dona Célia a fazer?</div>
+    <div class="choices" id="celia-opcoes">
+      <button class="choice" onclick="celiaEscolha(0)">Responder à mensagem para confirmar se a compra é verdadeira.</button>
+      <button class="choice" onclick="celiaEscolha(1)">Não usar o link nem responder; abrir o aplicativo oficial do banco ou ligar para o número do cartão.</button>
+      <button class="choice" onclick="celiaEscolha(2)">Clicar no link, mas preencher apenas os dados que já aparecem na mensagem.</button>
+    </div>
+    <div class="feedback" id="celia-feedback" aria-live="polite">Escolha uma alternativa. O jogo vai explicar o risco e orientar o próximo passo.</div>
+    <div class="actions" style="margin-top:14px">
+      <button type="button" class="btn" id="celia-proximo" style="display:none">Continuar para a próxima etapa →</button>
+      <button type="button" class="btn secondary" id="celia-reiniciar" style="display:none">Jogar novamente</button>
+    </div>
+  </div>
+  <p class="mini" style="margin-top:14px"><b>Aprendizado:</b> golpistas podem usar informações verdadeiras, senso de urgência e aparência profissional para ganhar confiança. Um dado correto não prova que a mensagem é legítima.</p>
+</div>
+</section>
+<section class="wrap" id="administracao"><div class="section-head"><div class="eyebrow">03 • Administração de redes</div><h2>O que mantém os serviços funcionando?</h2><p>Servidores e sistemas operacionais ajudam a oferecer serviços, organizar usuários e compartilhar recursos em uma rede.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🪟</div><h3>Windows Server</h3><p>Sistema operacional de servidor da Microsoft, usado em ambientes que precisam administrar usuários, computadores, arquivos e serviços de rede.</p></div>
+<div class="card"><div class="icon">🐧</div><h3>Linux</h3><p>Família de sistemas operacionais muito utilizada em servidores, hospedagem de sites, serviços de rede e outras infraestruturas.</p></div>
+<div class="card"><div class="icon">☁️</div><h3>Servidores</h3><p>Computadores ou programas que atendem solicitações de outros dispositivos, oferecendo páginas, arquivos, jogos e outros serviços.</p></div>
+</div>
+<div class="lesson" style="margin-top:20px"><div class="info"><h3>Windows Server ou Linux?</h3><p>Não existe um vencedor universal. A escolha depende do serviço, dos recursos disponíveis, da experiência da equipe, da compatibilidade e dos custos.</p><p>Em uma empresa, por exemplo, o Windows Server pode ser escolhido para integrar determinados serviços e ambientes Windows. Linux é uma opção comum para hospedagem web e muitos serviços de infraestrutura.</p></div>
+<div class="activity"><h3>🧩 Compartilhando recursos</h3><div class="question">Uma empresa possui vários computadores e quer permitir que todos os funcionários acessem a mesma impressora pela rede. O que poderia ajudar nisso?</div><div class="choices"><button class="choice" onclick="answer(this,true,'Isso! Um servidor pode ajudar a compartilhar recursos, como impressoras e arquivos, entre vários computadores.')">Um servidor configurado para compartilhar a impressora.</button><button class="choice" onclick="answer(this,false,'Um antivírus ajuda a proteger os computadores, mas não é o recurso usado para compartilhar uma impressora pela rede.')">Um antivírus instalado em cada computador.</button><button class="choice" onclick="answer(this,false,'Um navegador atualizado ajuda a acessar sites, mas não é o que permite compartilhar uma impressora pela rede.')">Um navegador de internet atualizado.</button></div><div class="feedback" aria-live="polite">Escolha uma alternativa para ver a explicação.</div></div></div>
+<div class="callout" id="servidores"><h3>🔄 Como um jogo chega até você?</h3><p class="mini">Exemplo simplificado de uma comunicação entre um jogador e um serviço online.</p><div class="steps"><div class="step"><b>1</b>Jogador abre o jogo</div><div class="step"><b>2</b>Dispositivo envia pedido</div><div class="step"><b>3</b>Servidor processa</div><div class="step"><b>4</b>Servidor responde</div><div class="step"><b>5</b>Jogo mostra o resultado</div></div><p class="mini">Na prática, a comunicação pode envolver vários servidores, serviços e etapas adicionais.</p></div></section>
+<section class="wrap" id="ciber"><div class="section-head"><div class="eyebrow">04 • Cibersegurança</div><h2>Você está seguro na internet?</h2><p>Segurança digital envolve proteger dispositivos, contas e dados durante atividades online.</p></div>
+<div class="lesson"><div class="info"><h3>Hábitos que ajudam</h3><ul><li>Desconfie de links e anexos inesperados.</li><li>Use senhas diferentes e difíceis de adivinhar.</li><li>Ative a autenticação em duas etapas quando disponível.</li><li>Mantenha aplicativos e dispositivos atualizados.</li><li>Evite compartilhar informações pessoais publicamente.</li></ul><h3>O que são vulnerabilidades?</h3><p>São falhas ou fraquezas em sistemas, programas ou redes que podem ser exploradas. Atualizações e boas práticas ajudam a reduzir riscos.</p></div>
+<div class="activity" id="desafios"><h3>🧠 Encontre a atitude segura</h3><div class="question">Um jogo pede para instalar uma atualização. Qual é a atitude mais segura?</div><div class="choices"><button class="choice" onclick="answer(this,false,'Baixar arquivos de fontes desconhecidas pode trazer riscos. Não instale programas só porque alguém enviou um link.')">Baixar um arquivo enviado por um desconhecido</button><button class="choice" onclick="answer(this,true,'Correto! Confira se a atualização está disponível dentro do próprio jogo ou em uma loja/site oficial.')">Atualizar pelo aplicativo ou canal oficial</button></div><div class="feedback" aria-live="polite">Escolha uma alternativa para ver a explicação.</div></div></div>
+<div class="callout"><h3>🧩 Mini desafio: encontre a falha</h3><p>Um jogo fictício permite que qualquer pessoa veja a área de administração, mesmo sem ter autorização. Qual é o problema?</p><div class="choices"><button class="choice" onclick="answer(this,true,'Isso! O sistema não está aplicando corretamente o controle de acesso. Áreas administrativas devem ser restritas a pessoas autorizadas.')">Falha no controle de acesso</button><button class="choice" onclick="answer(this,false,'Uma conexão rápida não resolve o problema. A situação descreve uma permissão indevida para acessar uma área administrativa.')">Internet lenta</button></div><div class="feedback" aria-live="polite">Escolha uma alternativa para ver a explicação.</div></div>
+</section>
+
+</main>
+<footer class="footer"><div class="wrap"><strong>TECHWORLD</strong> · Projeto Integrador<br>Material educativo demonstrativo. Conteúdos e atividades podem ser ampliados pelos demais integrantes do grupo.</div></footer>
+<script>
+
+const celiaEtapas = [
+  {
+    titulo: "Uma mensagem com dados pessoais",
+    situacao: "Dona Célia recebe uma mensagem dizendo ser da central de segurança do banco. O texto cita o primeiro nome dela e os quatro últimos números de seu cartão, afirma que houve uma compra suspeita e pede uma “validação preventiva” em até 15 minutos.",
+    pergunta: "O que você orienta Dona Célia a fazer?",
+    opcoes: [
+      "Responder à mensagem para confirmar se a compra é verdadeira.",
+      "Não usar o link nem responder; abrir o aplicativo oficial do banco ou ligar para o número do cartão.",
+      "Clicar no link, mas preencher apenas os dados que já aparecem na mensagem."
+    ],
+    correta: 1,
+    explicacao: [
+      "Responder confirma que o número está ativo e pode iniciar uma conversa de manipulação. A verificação deve acontecer por um canal que ela mesma já conhece.",
+      "Correto! Informações parciais podem ter sido obtidas em vazamentos ou outras fontes. O caminho seguro é iniciar o contato pelo aplicativo oficial ou pelo telefone impresso no cartão.",
+      "Mesmo sem preencher tudo, abrir um link recebido pode levar a uma página falsa ou iniciar outras etapas do golpe. Não use o endereço enviado."
+    ]
+  },
+  {
+    titulo: "O endereço parece quase verdadeiro",
+    situacao: "Dona Célia decide conferir a mensagem e mostra o endereço que recebeu: “banco-seguro.com.validacao-cliente.net”. O logotipo e as cores da página parecem iguais aos do banco.",
+    pergunta: "Qual detalhe merece mais atenção?",
+    opcoes: [
+      "O domínio principal é “validacao-cliente.net”, não o nome oficial do banco; aparência e logotipo podem ser copiados.",
+      "A página tem cadeado no navegador, então o banco confirmou que ela é verdadeira.",
+      "O endereço é confiável porque contém a palavra “banco” e usa HTTPS."
+    ],
+    correta: 0,
+    explicacao: [
+      "Isso! Leia o domínio da direita para a esquerda: o site está sob “validacao-cliente.net”. Palavras como “banco” antes dele podem ser apenas subdomínios ou parte de um endereço enganoso.",
+      "O cadeado indica uma conexão criptografada com aquele site; não garante que o site pertence ao banco.",
+      "HTTPS protege a conexão, mas também pode ser usado por criminosos. Palavras familiares no endereço não comprovam legitimidade."
+    ]
+  },
+  {
+    titulo: "A página pede um código temporário",
+    situacao: "A página falsa pede CPF, senha e o código de seis dígitos que acabou de chegar por SMS. Ela diz que o código serve para “cancelar a compra suspeita”.",
+    pergunta: "Como orientar Dona Célia?",
+    opcoes: [
+      "Informar o código rapidamente, pois ele expira em pouco tempo.",
+      "Passar somente o código, sem informar a senha.",
+      "Fechar a página e nunca compartilhar senha ou código de autenticação; procurar o banco pelo canal oficial."
+    ],
+    correta: 2,
+    explicacao: [
+      "A pressa é parte da manipulação. Um código temporário pode autorizar uma operação ou permitir que alguém entre na conta.",
+      "O código também é uma credencial de segurança. Compartilhá-lo pode permitir que o criminoso conclua o acesso ou uma transação.",
+      "Correto! Senhas, códigos SMS e códigos de autenticação são pessoais. O banco não precisa que ela os dite em uma página recebida por mensagem."
+    ]
+  },
+  {
+    titulo: "O golpista tenta assumir o controle",
+    situacao: "Poucos minutos depois, alguém liga dizendo ser do “setor antifraude”. A pessoa afirma que a conta está em risco e pede que Dona Célia instale um aplicativo de suporte remoto e compartilhe a tela para “bloquear o invasor”.",
+    pergunta: "Qual é a melhor orientação?",
+    opcoes: [
+      "Instalar o aplicativo, mas observar tudo o que a pessoa fizer.",
+      "Encerrar a ligação, não instalar nada e contatar o banco por um canal oficial. Se já instalou, desconectar o aparelho da internet e buscar ajuda confiável.",
+      "Compartilhar a tela, mas esconder o saldo da conta."
+    ],
+    correta: 1,
+    explicacao: [
+      "Acompanhar a tela não impede que outra pessoa veja notificações, códigos, dados ou controle funções do aparelho. Não instale ferramentas por solicitação inesperada.",
+      "Muito bem! O pedido de acesso remoto é um sinal grave. Se o aplicativo já foi instalado, interrompa a conexão e peça ajuda para remover o acesso e proteger as contas usando outro dispositivo confiável.",
+      "Mesmo sem mostrar o saldo, a tela pode revelar notificações, códigos e informações pessoais. Não conceda acesso remoto a quem ligou inesperadamente."
+    ]
+  }
+];
+let celiaAtual = 0;
+let celiaRespondida = false;
+
+function celiaMostrarEtapa() {
+  const etapa = celiaEtapas[celiaAtual];
+  const progresso = document.getElementById('celia-progresso');
+  const titulo = document.getElementById('celia-titulo');
+  const situacao = document.getElementById('celia-situacao');
+  const pergunta = document.getElementById('celia-pergunta');
+  const opcoes = document.getElementById('celia-opcoes');
+  const feedback = document.getElementById('celia-feedback');
+  const proximo = document.getElementById('celia-proximo');
+  const reiniciar = document.getElementById('celia-reiniciar');
+
+  progresso.textContent = `ETAPA ${celiaAtual + 1}/${celiaEtapas.length}`;
+  titulo.textContent = etapa.titulo;
+  situacao.textContent = etapa.situacao;
+  pergunta.textContent = etapa.pergunta;
+  opcoes.innerHTML = '';
+
+  etapa.opcoes.forEach((texto, indice) => {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'choice';
+    botao.textContent = texto;
+    botao.addEventListener('click', () => window.celiaEscolha(indice));
+    opcoes.appendChild(botao);
+  });
+
+  feedback.textContent = 'Escolha uma alternativa para receber a orientação.';
+  feedback.className = 'feedback';
+  proximo.style.display = 'none';
+  reiniciar.style.display = 'none';
+  celiaRespondida = false;
+}
+
+window.celiaEscolha = function(indice) {
+  if (celiaRespondida) return;
+
+  const etapa = celiaEtapas[celiaAtual];
+  if (!Number.isInteger(indice) || indice < 0 || indice >= etapa.opcoes.length) return;
+
+  celiaRespondida = true;
+  const feedback = document.getElementById('celia-feedback');
+  const acertou = indice === etapa.correta;
+
+  feedback.textContent = (acertou ? '✓ Boa orientação! ' : '✕ Essa escolha oferece risco. ') + etapa.explicacao[indice];
+  feedback.className = 'feedback ' + (acertou ? 'good' : 'bad');
+
+  document.querySelectorAll('#celia-opcoes .choice').forEach((botao, i) => {
+    botao.disabled = true;
+    if (i === etapa.correta) botao.style.borderColor = '#368c70';
+  });
+
+  if (celiaAtual < celiaEtapas.length - 1) {
+    document.getElementById('celia-proximo').textContent =
+      `Continuar para a etapa ${celiaAtual + 2}/${celiaEtapas.length} →`;
+    document.getElementById('celia-proximo').style.display = 'inline-flex';
+  } else {
+    feedback.textContent += ' Missão concluída! Dona Célia recebeu orientações para verificar mensagens por canais oficiais e proteger suas credenciais.';
+    document.getElementById('celia-reiniciar').style.display = 'inline-flex';
+  }
+};
+
+window.celiaProxima = function() {
+  if (!celiaRespondida || celiaAtual >= celiaEtapas.length - 1) return;
+  celiaAtual += 1;
+  celiaMostrarEtapa();
+};
+
+window.celiaReiniciar = function() {
+  celiaAtual = 0;
+  celiaMostrarEtapa();
+};
+
+document.getElementById('celia-proximo').addEventListener('click', window.celiaProxima);
+document.getElementById('celia-reiniciar').addEventListener('click', window.celiaReiniciar);
+celiaMostrarEtapa();
+
+function answer(button,correct,message){
+ const box=button.parentElement.parentElement.querySelector('.feedback');
+ box.textContent=(correct?'✓ Resposta correta! ':'✕ Não é bem assim. ')+message;
+ box.className='feedback '+(correct?'good':'bad');
+}
+</script>
+</body></html>
