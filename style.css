@@ -216,3 +216,39 @@
   .nav{max-height:calc(100svh - 70px)}
   .game-embed iframe{height:85svh;min-height:360px}
 }
+
+
+/* Imagens integradas ao texto do guia de manutenção */
+.maintenance-feature-row{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr);
+  align-items:start;
+  gap:28px;
+  margin:24px 0 34px;
+}
+.maintenance-feature-copy{min-width:0}
+.maintenance-feature-copy h4:first-child{margin-top:0}
+.maintenance-feature-image{
+  margin:8px 0 0;
+  padding:10px;
+  background:var(--light);
+  border:1px solid var(--line);
+  align-self:start;
+}
+.maintenance-feature-image img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:330px;
+  object-fit:contain;
+}
+.maintenance-feature-image figcaption{
+  margin-top:9px;
+  color:var(--muted);
+  font:10px/1.5 "Space Mono",monospace;
+}
+@media(max-width:700px){
+  .maintenance-feature-row{grid-template-columns:minmax(0,1fr);gap:14px;margin:22px 0 30px}
+  .maintenance-feature-image{width:100%;margin:0}
+  .maintenance-feature-image img{max-height:280px}
+}
