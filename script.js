@@ -13,6 +13,7 @@ const categories={
       home.hidden=key!=="inicio";category.hidden=!categories[key];about.hidden=key!=="sobre";
       document.getElementById("game-embed").hidden=key!=="jogos";
       document.getElementById("maintenance-game-embed").hidden=key!=="manutencao";
+  document.getElementById("maintenance-article").hidden=key!=="manutencao";
       document.getElementById("safetech-embed").hidden=key!=="aplicativos";
       document.getElementById("techworld-embed").hidden=key!=="redes";
       document.getElementById("os-canva-embed").hidden=key!=="sistemas-operacionais";
