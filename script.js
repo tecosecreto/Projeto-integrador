@@ -47,3 +47,31 @@ const categories={
     window.addEventListener("hashchange",render);
     render();
     lucide.createIcons();
+
+
+/* Controles de tela cheia dos projetos interativos incorporados */
+document.querySelectorAll(".fullscreen-button").forEach(button=>{
+  const frame=button.closest(".game-embed")?.querySelector("iframe");
+  if(!frame)return;
+  button.addEventListener("click",async()=>{
+    try{
+      if(document.fullscreenElement){
+        await document.exitFullscreen();
+      }else if(frame.requestFullscreen){
+        await frame.requestFullscreen();
+      }else if(frame.webkitRequestFullscreen){
+        frame.webkitRequestFullscreen();
+      }else{
+        throw new Error("Tela cheia não suportada neste navegador.");
+      }
+    }catch(error){
+      button.textContent="Tela cheia indisponível";
+      button.disabled=true;
+    }
+  });
+  document.addEventListener("fullscreenchange",()=>{
+    const active=document.fullscreenElement===frame;
+    button.innerHTML=active?'Sair da tela cheia <span aria-hidden="true">⛶</span>':'Tela cheia <span aria-hidden="true">⛶</span>';
+    button.setAttribute("aria-label",active?"Sair da tela cheia":"Abrir em tela cheia");
+  });
+});
