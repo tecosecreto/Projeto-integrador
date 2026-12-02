@@ -141,6 +141,198 @@
       <button class="fullscreen-button" type="button" aria-label="Abrir SafeTech Office em tela cheia">Tela cheia <span aria-hidden="true">⛶</span></button>
       <iframe src="./aplicativos/safetech_office.html" title="SafeTech Office — segurança digital e produtividade" loading="lazy" allowfullscreen="allowfullscreen" allow="fullscreen; autoplay"></iframe>
      </div>
+
+     <article id="maintenance-article" class="maintenance-article">
+      <div class="maintenance-article-header">
+       <p class="eyebrow">CYBER NEWS / GUIA TÉCNICO</p>
+       <h2>MANUTENÇÃO DE HARDWARE</h2>
+       <p>Guia de componentes, segurança, diagnóstico e procedimentos de manutenção.</p>
+      </div>
+      <div class="maintenance-article-content">
+<h3>O que é hardware</h3>
+<p>Hardware é toda a parte física do computador: os componentes que podemos ver e tocar. A manutenção de hardware é o trabalho de diagnosticar, reparar, trocar e fazer a manutenção dessas peças para que o equipamento volte a funcionar corretamente. Para fazer isso bem, é preciso conhecer cada componente, saber como ele falha e como testá-lo.</p>
+<h3>Segurança na manutenção</h3>
+<p>Antes de abrir qualquer equipamento:</p>
+<ul>
+<li>Desligue o computador e retire o cabo da tomada.</li>
+<li>Pressione o botão de power por alguns segundos para descarregar a energia residual.</li>
+<li>Descarregue a eletricidade estática do corpo, tocando em uma parte metálica do gabinete ou usando pulseira antiestática.</li>
+<li>Trabalhe em bancada limpa, seca e bem iluminada, longe de carpetes.</li>
+<li>Segure placas e módulos pelas bordas, sem tocar nos contatos.</li>
+<li>Nunca abra a fonte de alimentação. Ela mantém carga elétrica perigosa mesmo desligada.</li>
+</ul>
+<h3>Ferramentas do técnico</h3>
+<ul>
+<li>Chaves Phillips (nº 1 e nº 2) e de fenda, de preferência magnéticas.</li>
+<li>Pulseira antiestática.</li>
+<li>Pinça e alicate de ponta fina.</li>
+<li>Multímetro, para testar tensões e continuidade.</li>
+<li>Testador de fonte.</li>
+<li>Pasta térmica e álcool isopropílico.</li>
+<li>Pincel macio e ar comprimido.</li>
+<li>Lanterna.</li>
+<li>Placa de diagnóstico POST (útil em placas-mãe sem vídeo).</li>
+<li>Pen drive de boot com ferramentas de teste.</li>
+</ul>
+<h3>Componentes do computador</h3>
+<h4>Placa-mãe</h4>
+<p>É a placa principal, onde todos os componentes se conectam. Ela define quais processadores, memórias e dispositivos podem ser usados. Possui soquete do processador, slots de memória, slots PCIe, conectores SATA e M.2, chipset, BIOS/UEFI e a bateria CR2032, que mantém o relógio e as configurações.</p>
+<p><strong>Defeitos comuns:</strong></p>
+<ul>
+<li>Computador não liga ou não dá vídeo.</li>
+<li>Perda de data e hora, ou de configurações da BIOS (bateria fraca).</li>
+<li>Capacitores estufados ou vazando.</li>
+<li>Portas USB, áudio ou rede que deixam de funcionar.</li>
+<li>Curto-circuito por parafuso ou espaçador mal posicionado.</li>
+</ul>
+<p><strong>O que fazer:</strong> verifique a bateria (troque se estiver abaixo de cerca de 2,8 V), procure capacitores estufados, limpe a placa, reencaixe os componentes e confira os espaçadores. Defeitos em chips e trilhas exigem reparo especializado ou troca da placa.</p>
+<h4>Processador (CPU)</h4>
+<p>É o “cérebro” do computador, responsável por executar as instruções dos programas. Seu desempenho depende do número de núcleos, da frequência e do cache.</p>
+<p><strong>Defeitos comuns:</strong></p>
+<ul>
+<li>Superaquecimento, com lentidão, travamentos e desligamento automático.</li>
+<li>Pinos tortos (em soquetes com pinos ou nos pinos do soquete).</li>
+<li>Dano por instalação incorreta ou pasta térmica mal aplicada.</li>
+</ul>
+<p><strong>O que fazer:</strong> monitore a temperatura, confira se o cooler está bem fixo, troque a pasta térmica e limpe o dissipador. O processador raramente queima sozinho. Antes de condená-lo, descarte outros problemas.</p>
+<h4>Cooler e refrigeração</h4>
+<p>Dissipa o calor do processador. Pode ser a ar (dissipador e ventilador) ou líquido (water cooler).</p>
+<p><strong>Defeitos comuns:</strong> ventilador travado ou barulhento, poeira acumulada, pasta térmica ressecada, fixação frouxa, bomba parada (no water cooler).</p>
+<p><strong>O que fazer:</strong> limpe, lubrifique ventiladores apenas quando o modelo permitir, troque ventiladores com defeito e renove a pasta térmica. Confirme que o cabo está ligado no conector CPU_FAN.</p>
+<h4>Memória RAM</h4>
+<p>Armazena temporariamente os dados que o processador está usando. É volátil: perde o conteúdo ao desligar. Os tipos mais comuns são DDR3, DDR4 e DDR5, e eles não são compatíveis entre si.</p>
+<p><strong>Defeitos comuns:</strong></p>
+<ul>
+<li>Telas azuis e reinicializações aleatórias.</li>
+<li>Computador liga, mas não dá vídeo, com beeps.</li>
+<li>Programas travando sem motivo.</li>
+<li>Memória não reconhecida ou capacidade menor do que a instalada.</li>
+</ul>
+<p><strong>O que fazer:</strong> reencaixe os módulos, limpe os contatos, teste um módulo por vez e em slots diferentes, e rode o MemTest86. Módulos com erro devem ser substituídos.</p>
+<h4>Armazenamento: HD e SSD</h4>
+<ul>
+<li><strong>HD (disco rígido):</strong> armazena dados em discos magnéticos. É mais barato por capacidade, porém mais lento e sensível a quedas e vibração.</li>
+<li><strong>SSD SATA:</strong> usa memória flash, sem peças móveis. É muito mais rápido e silencioso.</li>
+<li><strong>SSD NVMe (M.2):</strong> é o mais rápido, ligado diretamente ao barramento PCIe.</li>
+</ul>
+<p><strong>Defeitos comuns:</strong></p>
+<ul>
+<li>Barulho de clique ou arranhão no HD.</li>
+<li>Lentidão extrema, travamentos e arquivos corrompidos.</li>
+<li>Setores defeituosos (bad blocks).</li>
+<li>Disco não reconhecido na BIOS.</li>
+<li>SSD que perde desempenho ou fica somente leitura ao chegar ao fim da vida útil.</li>
+</ul>
+<p><strong>O que fazer:</strong> consulte o S.M.A.R.T. com o CrystalDiskInfo, teste a superfície com o HD Tune, verifique cabos SATA e de energia, e teste em outra porta ou outro computador. Se o disco estiver falhando, faça o backup imediatamente e substitua. HD com barulho mecânico não deve ser usado: cada minuto ligado pode piorar a perda de dados.</p>
+<h4>Fonte de alimentação</h4>
+<p>Converte a energia da tomada (corrente alternada) nas tensões usadas pelos componentes (+12 V, +5 V e +3,3 V). É uma das peças mais importantes e uma das que mais causam defeitos obscuros.</p>
+<p><strong>Defeitos comuns:</strong></p>
+<ul>
+<li>Computador não liga ou desliga sozinho.</li>
+<li>Reinicializações aleatórias sob carga.</li>
+<li>Cheiro de queimado, ruído ou ventilador parado.</li>
+<li>Tensões fora da faixa aceitável.</li>
+</ul>
+<p><strong>O que fazer:</strong> teste com um testador de fonte ou multímetro, confira os conectores e, se possível, troque por uma fonte conhecida e boa para teste. Nunca abra ou repare a fonte sem treinamento específico. O risco de choque é real. Escolha sempre uma potência compatível com o conjunto e uma marca confiável.</p>
+<h4>Placa de vídeo (GPU)</h4>
+<p>Processa imagens e vídeo. Pode ser integrada ao processador ou dedicada, ligada ao slot PCIe e, em modelos mais potentes, também à fonte.</p>
+<p><strong>Defeitos comuns:</strong></p>
+<ul>
+<li>Sem imagem ou imagem distorcida.</li>
+<li>Artefatos (pontos, listras, cores estranhas) na tela.</li>
+<li>Travamentos em jogos e programas pesados.</li>
+<li>Superaquecimento e ventiladores com defeito.</li>
+</ul>
+<p><strong>O que fazer:</strong> reencaixe a placa, confira os cabos de energia, limpe os ventiladores, teste em outro computador e verifique as temperaturas. Artefatos persistentes costumam indicar defeito na memória de vídeo ou no chip.</p>
+<h4>Gabinete e ventilação</h4>
+<p>Abriga e protege os componentes, além de organizar o fluxo de ar. Um bom fluxo de ar empurra o ar frio pela frente e expulsa o quente por trás e por cima.</p>
+<p><strong>Defeitos comuns:</strong> botões e portas frontais que não funcionam, cabos do painel frontal mal ligados, ventilação bloqueada por poeira ou por cabos soltos.</p>
+<h4>Monitor, teclado, mouse e periféricos</h4>
+<ul>
+<li><strong>Monitor:</strong> sem imagem, linhas, manchas ou brilho irregular. Teste outro cabo e outra entrada, e confira o cabo de energia. Defeitos internos geralmente exigem oficina.</li>
+<li><strong>Teclado e mouse:</strong> teclas falhando, cliques duplos, sensor irregular. Costumam melhorar com limpeza. Teste em outra porta USB e em outro computador.</li>
+<li><strong>Impressoras:</strong> atolamento de papel, cabeçotes entupidos, cartuchos ou toner incorretos. Limpe os caminhos de papel e use os utilitários de limpeza do fabricante.</li>
+<li><strong>Nobreak e estabilizador:</strong> protegem contra quedas e picos de energia. A bateria do nobreak precisa ser trocada a cada 2 a 3 anos, em média.</li>
+</ul>
+<h4>Notebooks</h4>
+<p>Seguem os mesmos princípios, mas com peças mais compactas e integradas. Componentes comuns de troca: bateria, memória, SSD/HD, teclado, tela, ventilador, dobradiças e carregador.</p>
+<p><strong>Defeitos comuns:</strong> bateria que não carrega ou dura pouco, tela quebrada, teclado com falhas, superaquecimento, conector de carregamento folgado, dobradiças soltas.</p>
+<p><strong>Cuidado:</strong> antes de abrir, retire a bateria (quando removível) ou desconecte-a internamente, e anote a posição dos parafusos, que costumam ter tamanhos diferentes.</p>
+<h3>Processo de diagnóstico de hardware</h3>
+<p>Um bom técnico segue um método, em vez de trocar peças por tentativa:</p>
+<ol>
+<li><strong>Ouça o problema.</strong> Pergunte quando começou, o que mudou, se houve queda, líquido ou queda de energia.</li>
+<li><strong>Observe.</strong> Veja sinais externos: cabos, luzes, ruídos, cheiro, aquecimento.</li>
+<li><strong>Reproduza o defeito.</strong> Ligue o equipamento e anote exatamente o que acontece.</li>
+<li><strong>Isole a causa.</strong> Teste uma peça por vez: monte o mínimo necessário (placa, processador, uma memória e fonte) e vá acrescentando componentes.</li>
+<li><strong>Troque por peça conhecida e boa</strong> para confirmar o defeito.</li>
+<li><strong>Repare ou substitua</strong> e teste novamente por tempo suficiente.</li>
+<li><strong>Documente</strong> o que foi feito.</li>
+</ol>
+<h3>Beeps e códigos do POST</h3>
+<p>Ao ligar, a placa-mãe faz um autoteste (POST). Se encontra problema, pode emitir sinais sonoros ou acender LEDs de diagnóstico. Os padrões variam conforme o fabricante da BIOS, por isso consulte o manual da placa. De modo geral:</p>
+<ul>
+<li>Sem beeps e sem vídeo: fonte, placa-mãe ou processador.</li>
+<li>Beeps contínuos ou repetidos: geralmente memória RAM.</li>
+<li>Sequências longas e curtas: frequentemente placa de vídeo.</li>
+<li>Um beep curto: costuma indicar que o POST foi concluído sem erros.</li>
+</ul>
+<h3>Sintomas e causas prováveis</h3>
+<div class="maintenance-table-wrap"><table>
+<thead><tr><th>Sintoma</th><th>Causas prováveis</th></tr></thead>
+<tbody>
+<tr><td>Não liga, sem nenhum sinal</td><td>Cabo ou tomada, fonte, botão de power, placa-mãe</td></tr>
+<tr><td>Liga, ventiladores giram, sem vídeo</td><td>Memória RAM, placa de vídeo, cabo ou monitor, processador</td></tr>
+<tr><td>Desliga sozinho</td><td>Superaquecimento, fonte fraca, curto-circuito</td></tr>
+<tr><td>Reinicia aleatoriamente</td><td>Fonte, memória RAM, superaquecimento</td></tr>
+<tr><td>Tela azul frequente</td><td>Memória RAM, disco, driver (software)</td></tr>
+<tr><td>Muito lento</td><td>HD com defeito, pouca RAM, superaquecimento</td></tr>
+<tr><td>Barulho de clique</td><td>HD em falha (fazer backup já)</td></tr>
+<tr><td>Barulho alto de ventilador</td><td>Poeira, ventilador desgastado, temperatura alta</td></tr>
+<tr><td>Cheiro de queimado</td><td>Fonte, capacitor ou componente queimado (desligar imediatamente)</td></tr>
+<tr><td>Portas USB sem funcionar</td><td>Cabo do painel frontal, placa-mãe, falta de energia</td></tr>
+<tr><td>Imagem distorcida</td><td>Placa de vídeo, cabo, monitor</td></tr>
+</tbody></table></div>
+<h3>Testes e ferramentas de hardware</h3>
+<ul>
+<li><strong>Multímetro:</strong> mede tensão, resistência e continuidade em cabos, fontes e baterias.</li>
+<li><strong>Testador de fonte:</strong> verifica rapidamente se as tensões da fonte estão corretas.</li>
+<li><strong>Placa de diagnóstico POST:</strong> mostra códigos numéricos de erro da placa-mãe.</li>
+<li><strong>MemTest86:</strong> testa a memória RAM a fundo.</li>
+<li><strong>CrystalDiskInfo e HD Tune:</strong> avaliam a saúde e a superfície dos discos.</li>
+<li><strong>HWMonitor e HWiNFO:</strong> exibem temperaturas, tensões e rotação dos ventiladores.</li>
+<li><strong>Prime95, OCCT e FurMark:</strong> testes de estresse de CPU, fonte e placa de vídeo.</li>
+</ul>
+<h3>Reparo ou substituição?</h3>
+<p>Na manutenção de hardware, muitas peças são trocadas em vez de reparadas, porque o custo de conserto é maior do que o da peça nova. Em geral:</p>
+<ul>
+<li><strong>Substituir:</strong> memória, HD/SSD, fonte, cooler, ventiladores, cabos, bateria.</li>
+<li><strong>Reparar (quando compensa):</strong> conectores soldados, capacitores estufados em placas, limpeza por oxidação ou líquido derramado.</li>
+<li><strong>Avaliar custo-benefício:</strong> placas-mãe e placas de vídeo de modelos antigos podem custar mais para consertar do que para trocar por equivalentes.</li>
+</ul>
+<h3>Limpeza após derramamento de líquido</h3>
+<ol>
+<li>Desligue imediatamente e desconecte da tomada. Remova a bateria, se possível.</li>
+<li>Não ligue para testar.</li>
+<li>Desmonte o que for possível e seque com ar e panos que não soltem fiapos.</li>
+<li>Limpe resíduos com álcool isopropílico e pincel macio.</li>
+<li>Deixe secar por pelo menos 24 horas em local ventilado antes de testar.</li>
+<li>Se o líquido era doce ou ácido (refrigerante, suco), a limpeza deve ser mais cuidadosa, pois o açúcar e os ácidos corroem as trilhas.</li>
+</ol>
+<h3>Descarte correto de peças</h3>
+<p>Peças eletrônicas contêm metais pesados e materiais que não devem ir para o lixo comum. Encaminhe pilhas, baterias, placas e monitores a pontos de coleta de lixo eletrônico, a lojas que recebem esse material ou a empresas especializadas em descarte.</p>
+<h3>Dicas finais para o técnico</h3>
+<ul>
+<li>Nunca force um encaixe. Se não entra, está errado.</li>
+<li>Fotografe a montagem antes de desmontar.</li>
+<li>Guarde os parafusos organizados por tipo.</li>
+<li>Anote o modelo e o número de série de cada peça.</li>
+<li>Antes de qualquer reparo, faça ou confirme o backup dos dados do cliente.</li>
+<li>Teste sempre o equipamento por um tempo antes de entregá-lo.</li>
+</ul>
+      </div>
+     </article>
+
      <div id="maintenance-game-embed" class="game-embed" hidden>
       <div class="game-embed-heading">
        <p class="eyebrow">CYBER NEWS / MANUTENÇÃO</p>
