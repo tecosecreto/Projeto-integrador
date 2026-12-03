@@ -263,9 +263,9 @@
 }
 .home-intro>div:first-child{max-width:760px}
 .home-intro h1{max-width:720px;line-height:1.04;text-wrap:balance}
-.intro-side{max-width:440px;padding:4px 0 4px 24px}
-.intro-copy{max-width:40ch;line-height:1.7;text-wrap:pretty}
-.intro-side small{max-width:34ch;line-height:1.5}
+.intro-side{width:100%;min-width:0;max-width:390px;justify-self:end;padding:4px 0 4px 24px}
+.intro-copy{width:100%;max-width:32ch;line-height:1.65;text-wrap:pretty}
+.intro-side small{max-width:32ch;line-height:1.5;text-wrap:pretty}
 .section-divider{margin-top:4px}
 .module-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:64px}
 .module-card:first-child{grid-column:auto;grid-row:auto;padding:13px}
