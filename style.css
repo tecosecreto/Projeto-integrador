@@ -304,3 +304,40 @@
   .home-intro h1{font-size:42px}
   .module-photo,.module-card:first-child .module-photo{height:185px}
 }
+
+
+/* No celular, a introdução deixa de parecer uma coluna lateral */
+@media (max-width:700px){
+  .home-intro{grid-template-columns:minmax(0,1fr);align-items:start}
+  .intro-side{
+    width:100%;
+    max-width:none;
+    box-sizing:border-box;
+    border-left:0;
+    border-top:1px solid var(--line);
+    padding:18px 0 0;
+    margin:0;
+    text-align:left;
+  }
+  .intro-copy{
+    width:100%;
+    max-width:34ch;
+    margin:0;
+    line-height:1.6;
+    text-align:left;
+    text-wrap:pretty;
+  }
+  .intro-side small{
+    display:block;
+    width:100%;
+    max-width:none;
+    margin-top:16px;
+    line-height:1.45;
+    letter-spacing:.04em;
+    text-align:left;
+  }
+}
+@media (max-width:380px){
+  .intro-copy{max-width:100%}
+  .intro-side{padding-top:15px}
+}
