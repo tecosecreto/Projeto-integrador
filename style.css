@@ -252,3 +252,55 @@
   .maintenance-feature-image{width:100%;margin:0}
   .maintenance-feature-image img{max-height:280px}
 }
+
+
+/* Ajustes de hierarquia visual da página inicial */
+.home-intro{
+  grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);
+  gap:clamp(32px,5vw,72px);
+  align-items:center;
+  padding:clamp(42px,5vw,68px) 0 38px;
+}
+.home-intro>div:first-child{max-width:760px}
+.home-intro h1{max-width:720px;line-height:1.04;text-wrap:balance}
+.intro-side{max-width:440px;padding:4px 0 4px 24px}
+.intro-copy{max-width:40ch;line-height:1.7;text-wrap:pretty}
+.intro-side small{max-width:34ch;line-height:1.5}
+.section-divider{margin-top:4px}
+.module-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:64px}
+.module-card:first-child{grid-column:auto;grid-row:auto;padding:13px}
+.module-card:first-child .module-photo{height:190px}
+.module-card:first-child .module-body{padding:17px 7px 5px}
+.module-card:first-child h2{font-size:clamp(26px,2.5vw,37px)}
+.module-card:first-child p{font-size:16px}
+.module-body h2{line-height:1.08;text-wrap:balance}
+.module-body p{max-width:38ch;line-height:1.65;text-wrap:pretty}
+.module-number{line-height:1.5}
+.access{line-height:1.45;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .home-intro{grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:28px}
+  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .module-card:first-child .module-photo{height:190px}
+}
+
+@media (max-width:700px){
+  .home-intro{grid-template-columns:minmax(0,1fr);gap:22px;padding:38px 0 30px}
+  .home-intro>div:first-child,.home-intro h1{max-width:100%}
+  .home-intro h1{font-size:clamp(42px,11vw,64px);line-height:1.02}
+  .intro-side{max-width:100%;padding:3px 0 3px 16px}
+  .intro-copy{max-width:48ch}
+  .intro-side small{max-width:100%;margin-top:14px}
+  .module-grid{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:48px}
+  .module-card,.module-card:first-child{padding:13px}
+  .module-photo,.module-card:first-child .module-photo{height:210px;min-height:0}
+  .module-body,.module-card:first-child .module-body{padding:17px 7px 5px}
+  .module-body h2,.module-card:first-child h2{font-size:clamp(28px,7vw,36px)}
+  .module-body p,.module-card:first-child p{max-width:100%;font-size:16px;line-height:1.65}
+  .access{padding-top:12px}
+}
+
+@media (max-width:380px){
+  .home-intro h1{font-size:42px}
+  .module-photo,.module-card:first-child .module-photo{height:185px}
+}
