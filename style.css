@@ -341,3 +341,29 @@
   .intro-copy{max-width:100%}
   .intro-side{padding-top:15px}
 }
+
+
+/* Memória da Turma 12 e mensagem do criador */
+.class-memory{margin-top:72px;padding-top:34px;border-top:2px solid var(--ink)}
+.class-memory-heading{margin-bottom:28px}
+.class-memory-heading h2{font:500 clamp(32px,4vw,48px)/1.05 "Newsreader",serif;letter-spacing:-.035em;margin:0 0 12px}
+.class-memory-heading>p:last-child{font-size:16px;line-height:1.6;color:var(--muted)}
+.class-photo{margin:30px 0 48px;max-width:680px}
+.class-photo img{display:block;width:100%;height:auto;max-height:850px;object-fit:cover;border-radius:3px}
+.class-photo figcaption{padding-top:12px;font-size:16px;color:var(--muted)}
+.creator-message{max-width:720px;border-left:3px solid var(--ink);padding:4px 0 4px 24px}
+.creator-message h3{font:500 clamp(28px,3.5vw,40px)/1.1 "Newsreader",serif;margin:0 0 16px}
+.creator-message>p:not(.eyebrow):not(.creator-signature){font-size:17px;line-height:1.75;color:var(--muted)}
+.creator-signature{font:500 20px "Newsreader",serif;margin:22px 0 30px}
+.creator-signature span{display:block;font:16px/1.5 inherit;color:var(--muted);margin-top:4px}
+.bible-passage{margin:30px 0 0;padding:22px 24px;background:var(--paper, #f4f1ea);border:1px solid var(--line);border-radius:3px}
+.bible-passage p{font-size:16px;line-height:1.8;color:var(--ink)}
+.bible-passage .bible-reference{font-weight:600;margin-top:0}
+.bible-passage sup{font-size:16px;font-weight:700}
+@media(max-width:700px){
+ .class-memory{margin-top:48px;padding-top:26px}
+ .class-photo{margin:24px 0 36px}
+ .creator-message{padding-left:16px}
+ .bible-passage{padding:18px 16px}
+ .bible-passage p{line-height:1.7}
+}
